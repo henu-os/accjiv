@@ -7,7 +7,12 @@
 <link rel="stylesheet" href="../css/global.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
-
+<style>
+    /* Prevent Sidebar Blink */
+    #nav-masters .nav-dropdown { display: block !important; }
+    #nav-masters .nav-group-toggle { color: var(--primary); background: rgba(59, 130, 246, 0.05); }
+    #nav-masters .nav-arrow { transform: rotate(90deg); }
+</style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
@@ -15,16 +20,16 @@
 <nav class="sidebar-nav">
 <div class="nav-item"><a href="dashboard.html"><span class="icon">&#x1F4CA;</span> Dashboard</a></div>
 
-<div class="nav-group" id="nav-masters">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+<div class="nav-group active" id="nav-masters">
+  <button class="nav-group-toggle" tabindex="0" aria-expanded="true">
     <span class="icon">&#x1F4CB;</span> Masters <span class="nav-arrow">&#x25B6;</span>
   </button>
-  <div class="nav-dropdown">
+  <div class="nav-dropdown" style="display:block;">
     <div class="nav-sub-item"><a href="society-master.html"><span class="sub-dot"></span> Society Master</a></div>
     <div class="nav-sub-item"><a href="group-master.html"><span class="sub-dot"></span> Group Master</a></div>
     <div class="nav-sub-item"><a href="account-master.html"><span class="sub-dot"></span> Account Master</a></div>
     <div class="nav-sub-item"><a href="member-master.html"><span class="sub-dot"></span> Member Master</a></div>
-    <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
+    <div class="nav-sub-item"><a href="bill-type-notes.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
     <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Billing Master</a></div>
     <div class="nav-sub-item"><a href="gst-master.html"><span class="sub-dot"></span> GST Configuration</a></div>
     <div class="nav-sub-item"><a href="bill-print-setup.html"><span class="sub-dot"></span> Bill Printing Setup</a></div>
@@ -89,7 +94,17 @@
 
 <div class="nav-item"><a href="communication.html"><span class="icon">&#x1F4AC;</span> Communication</a></div>
 <div class="nav-item"><a href="utilities.html"><span class="icon">&#x1F527;</span> Utilities</a></div>
-<div class="nav-item"><a href="billing-utilities.html"><span class="icon">&#x1F9FE;</span> Billing Utilities</a></div>
+<div class="nav-group" id="nav-billing-util">
+  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+    <span class="icon">🧾</span> Billing Utilities <span class="nav-arrow">▶</span>
+  </button>
+  <div class="nav-dropdown">
+    <div class="nav-sub-item"><a href="bulk-bill-print.html"><span class="sub-dot"></span> Bulk Bill Print</a></div>
+    <div class="nav-sub-item"><a href="bill-modification.html"><span class="sub-dot"></span> Bill Modification</a></div>
+    <div class="nav-sub-item"><a href="bill-cancellation.html"><span class="sub-dot"></span> Bill Cancellation</a></div>
+    <div class="nav-sub-item"><a href="multi-receipt.html"><span class="sub-dot"></span> Multi Receipt Print</a></div>
+  </div>
+</div>
 <div class="nav-item"><a href="statutory.html"><span class="icon">&#x2696;&#xFE0F;</span> Stat. Compliance</a></div>
 <div class="nav-item"><a href="forms-audit.html"><span class="icon">&#x1F4DD;</span> Forms &amp; Audit</a></div>
 <div class="nav-item"><a href="access-security.html"><span class="icon">&#x1F512;</span> Access &amp; Security</a></div>

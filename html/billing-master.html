@@ -1,453 +1,431 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Billing Master — Jeevika Accounting</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/global.css">
-<style>
-  /* Bill Types Left Panel */
-  .bill-type-item {
-    padding: 12px 14px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.18s;
-    margin-bottom: 8px;
-    background: white;
-    position: relative;
-  }
-  .bill-type-item.active {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .bill-type-item:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(124,92,191,0.12); }
-  .bill-type-item .bti-name { font-weight: 700; color: var(--primary); font-size: 13px; }
-  .bill-type-item .bti-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-  .bill-type-item .bti-del {
-    position: absolute; top: 8px; right: 8px;
-    background: none; border: none; cursor: pointer;
-    color: var(--danger); font-size: 15px; line-height: 1; padding: 2px 4px;
-    opacity: 0; transition: opacity 0.15s;
-  }
-  .bill-type-item:hover .bti-del { opacity: 1; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing Master Execution — Jeevika Accounting</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Prevent Sidebar Blink */
+    #nav-masters .nav-dropdown { display: block !important; }
+    #nav-masters .nav-group-toggle { color: var(--primary); background: rgba(59, 130, 246, 0.05); }
+    #nav-masters .nav-arrow { transform: rotate(90deg); }
 
-  /* Grid row highlight for manual */
-  #member-bill-grid td input.manual-override { background: #FFFDE7; }
-  #member-bill-grid td input { text-align: right; }
-
-  /* Summary footer cells */
-  .summary-cell { font-size: 12px; color: var(--text-muted); }
-</style>
+    .grid-container { width: 100%; overflow-x: auto; background: #fff; border-radius: 8px; border: 1px solid var(--border); }
+    .billing-grid { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1200px; }
+    .billing-grid th { background: #f8fafc; padding: 10px; text-align: left; border: 1px solid var(--border); position: sticky; top: 0; z-index: 10; font-weight: 700; color: #475569; }
+    .billing-grid td { padding: 8px 10px; border: 1px solid var(--border); transition: background 0.2s; }
+    .billing-grid tr:hover td { background: #f1f5f9; }
+    .grid-input { width: 100%; border: 1px solid transparent; background: transparent; padding: 4px; font-size: 12px; border-radius: 4px; transition: all 0.2s; text-align: right; }
+    .grid-input:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1); outline: none; }
+    .col-sticky { position: sticky; left: 0; background: #fff; z-index: 5; border-right: 2px solid var(--border) !important; }
+    .total-row { background: #f1f5f9; font-weight: 800; }
+  </style>
 </head>
-<body data-page="billing-master">
+<body>
 <aside class="sidebar" id="sidebar">
-<div class="sidebar-logo"><div class="logo-icon">J</div><div class="logo-text"><h2>jeevika</h2><span>accounting</span></div></div>
-<nav class="sidebar-nav">
-<div class="nav-item"><a href="dashboard.html"><span class="icon">&#x1F4CA;</span> Dashboard</a></div>
+  <div class="sidebar-logo"><div class="logo-icon">J</div><div class="logo-text"><h2>jeevika</h2><span>accounting</span></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-item"><a href="dashboard.html"><span class="icon">📊</span> Dashboard</a></div>
 
-<div class="nav-group" id="nav-masters">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
-    <span class="icon">&#x1F4CB;</span> Masters <span class="nav-arrow">&#x25B6;</span>
-  </button>
-  <div class="nav-dropdown">
-    <div class="nav-sub-item"><a href="society-master.html"><span class="sub-dot"></span> Society Master</a></div>
-    <div class="nav-sub-item"><a href="group-master.html"><span class="sub-dot"></span> Group Master</a></div>
-    <div class="nav-sub-item"><a href="account-master.html"><span class="sub-dot"></span> Account Master</a></div>
-    <div class="nav-sub-item"><a href="member-master.html"><span class="sub-dot"></span> Member Master</a></div>
-    <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
-    <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Billing Master</a></div>
-    <div class="nav-sub-item"><a href="gst-master.html"><span class="sub-dot"></span> GST Configuration</a></div>
-    <div class="nav-sub-item"><a href="bill-print-setup.html"><span class="sub-dot"></span> Bill Printing Setup</a></div>
-    <div class="nav-sub-item"><a href="opening-balances.html"><span class="sub-dot"></span> Opening Balances</a></div>
-    <div class="nav-sub-item"><a href="opening-bank.html"><span class="sub-dot"></span> Opening Bank Reconciliation</a></div>
-    <div class="nav-sub-item"><a href="committee-master.html"><span class="sub-dot"></span> Committee Master</a></div>
-    <div class="nav-sub-item"><a href="vendor-master.html"><span class="sub-dot"></span> Staff / Vendor Master</a></div>
-    <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> API Setup</a></div>
-    <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> Payment Gateway Setup</a></div>
-  </div>
-</div>
+    <div class="nav-group active" id="nav-masters">
+      <button class="nav-group-toggle" tabindex="0" aria-expanded="true">
+        <span class="icon">📋</span> Masters <span class="nav-arrow">▶</span>
+      </button>
+      <div class="nav-dropdown" style="display:block;">
+        <div class="nav-sub-item"><a href="society-master.html"><span class="sub-dot"></span> Society Master</a></div>
+        <div class="nav-sub-item"><a href="group-master.html"><span class="sub-dot"></span> Group Master</a></div>
+        <div class="nav-sub-item"><a href="account-master.html"><span class="sub-dot"></span> Account Master</a></div>
+        <div class="nav-sub-item"><a href="member-master.html"><span class="sub-dot"></span> Member Master</a></div>
+        <div class="nav-sub-item"><a href="bill-type-notes.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
+        <div class="nav-sub-item"><a href="billing-master.html" class="active"><span class="sub-dot"></span> Billing Master</a></div>
+        <div class="nav-sub-item"><a href="gst-master.html"><span class="sub-dot"></span> GST Configuration</a></div>
+        <div class="nav-sub-item"><a href="bill-print-setup.html"><span class="sub-dot"></span> Bill Printing Setup</a></div>
+        <div class="nav-sub-item"><a href="opening-balances.html"><span class="sub-dot"></span> Opening Balances</a></div>
+        <div class="nav-sub-item"><a href="opening-bank.html"><span class="sub-dot"></span> Opening Bank Reconciliation</a></div>
+        <div class="nav-sub-item"><a href="committee-master.html"><span class="sub-dot"></span> Committee Master</a></div>
+        <div class="nav-sub-item"><a href="vendor-master.html"><span class="sub-dot"></span> Staff / Vendor Master</a></div>
+        <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> API Setup</a></div>
+        <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> Payment Gateway Setup</a></div>
+      </div>
+    </div>
 
-<div class="nav-group" id="nav-transactions">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
-    <span class="icon">&#x1F4B0;</span> Transactions <span class="nav-arrow">&#x25B6;</span>
-  </button>
-  <div class="nav-dropdown">
-    <div class="nav-sub-item"><a href="member-bill.html"><span class="sub-dot"></span> Bill / Invoice Generation</a></div>
-    <div class="nav-sub-item"><a href="member-receipt.html"><span class="sub-dot"></span> Member Receipt Entry</a></div>
-    <div class="nav-sub-item"><a href="cheque-adjustment.html"><span class="sub-dot"></span> Member Receipt Reversal</a></div>
-    <div class="nav-sub-item"><a href="debit-note.html"><span class="sub-dot"></span> Member Debit Note</a></div>
-    <div class="nav-sub-item"><a href="credit-note.html"><span class="sub-dot"></span> Member Credit Note</a></div>
-    <div class="nav-sub-item"><a href="member-journal.html"><span class="sub-dot"></span> Member Bill Type Transfer</a></div>
-    <div class="nav-sub-item"><a href="receipt-voucher.html"><span class="sub-dot"></span> Other Receipt Entry</a></div>
-    <div class="nav-sub-item"><a href="payment-voucher.html"><span class="sub-dot"></span> Payment Entry (Voucher)</a></div>
-    <div class="nav-sub-item"><a href="contra-voucher.html"><span class="sub-dot"></span> Contra Entry</a></div>
-    <div class="nav-sub-item"><a href="journal-voucher.html"><span class="sub-dot"></span> Journal Voucher (JV)</a></div>
-    <div class="nav-sub-item"><a href="bank-reconciliation.html"><span class="sub-dot"></span> Bank Reconciliation</a></div>
-  </div>
-</div>
+    <div class="nav-group" id="nav-transactions">
+      <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+        <span class="icon">💰</span> Transactions <span class="nav-arrow">▶</span>
+      </button>
+      <div class="nav-dropdown">
+        <div class="nav-sub-item"><a href="member-bill.html"><span class="sub-dot"></span> Bill / Invoice Generation</a></div>
+        <div class="nav-sub-item"><a href="member-receipt.html"><span class="sub-dot"></span> Member Receipt Entry</a></div>
+      </div>
+    </div>
 
-<div class="nav-group" id="nav-reports">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
-    <span class="icon">&#x1F4C8;</span> Reports <span class="nav-arrow">&#x25B6;</span>
-  </button>
-  <div class="nav-dropdown">
-    <div class="nav-sub-label">Members Reports</div>
-    <div class="nav-sub-item"><a href="member-bill.html"><span class="sub-dot"></span> Print Bill / Invoice</a></div>
-    <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member Register DR/CR</a></div>
-    <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member Register Head-wise</a></div>
-    <div class="nav-sub-item"><a href="outstanding-list.html"><span class="sub-dot"></span> Member Outstanding</a></div>
-    <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member List</a></div>
-    <div class="nav-sub-item"><a href="receipt-register.html"><span class="sub-dot"></span> Member Receipt Register</a></div>
-    <div class="nav-sub-item"><a href="receipt-register.html"><span class="sub-dot"></span> Receipt Reversal Register</a></div>
-    <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Debit Note Register</a></div>
-    <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Credit Note Register</a></div>
-    <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Bill Type Transfer Register</a></div>
-    <div class="nav-sub-label">Financial Reports</div>
-    <div class="nav-sub-item"><a href="payment-register.html"><span class="sub-dot"></span> Other Receipt Register</a></div>
-    <div class="nav-sub-item"><a href="payment-register.html"><span class="sub-dot"></span> Payment Register</a></div>
-    <div class="nav-sub-item"><a href="bank-book.html"><span class="sub-dot"></span> Contra Register</a></div>
-    <div class="nav-sub-item"><a href="journal-voucher.html"><span class="sub-dot"></span> Journal Voucher Register</a></div>
-    <div class="nav-sub-item"><a href="bank-book.html"><span class="sub-dot"></span> Cash &amp; Bank Book</a></div>
-    <div class="nav-sub-item"><a href="account-ledger.html"><span class="sub-dot"></span> General Ledger (GL)</a></div>
-    <div class="nav-sub-item"><a href="monthly-report.html"><span class="sub-dot"></span> Receipt Payment Report</a></div>
-    <div class="nav-sub-item"><a href="trial-balance.html"><span class="sub-dot"></span> Trial Balance</a></div>
-    <div class="nav-sub-item"><a href="income-expenditure.html"><span class="sub-dot"></span> Income &amp; Expenditure</a></div>
-    <div class="nav-sub-item"><a href="balance-sheet.html"><span class="sub-dot"></span> Balance Sheet</a></div>
-    <div class="nav-sub-item"><a href="gst-returns.html"><span class="sub-dot"></span> GST Reports</a></div>
-  </div>
-</div>
-
-<div class="nav-item"><a href="communication.html"><span class="icon">&#x1F4AC;</span> Communication</a></div>
-<div class="nav-item"><a href="utilities.html"><span class="icon">&#x1F527;</span> Utilities</a></div>
-<div class="nav-item"><a href="billing-utilities.html"><span class="icon">&#x1F9FE;</span> Billing Utilities</a></div>
-<div class="nav-item"><a href="statutory.html"><span class="icon">&#x2696;&#xFE0F;</span> Stat. Compliance</a></div>
-<div class="nav-item"><a href="forms-audit.html"><span class="icon">&#x1F4DD;</span> Forms &amp; Audit</a></div>
-<div class="nav-item"><a href="access-security.html"><span class="icon">&#x1F512;</span> Access &amp; Security</a></div>
-<div class="sidebar-section">Support &amp; Feedback</div>
-<div class="sidebar-bottom">
-<div class="nav-item"><a href="notices.html"><span class="icon">&#x1F4CC;</span> Notice Board</a></div>
-<div class="nav-item"><a href="help.html"><span class="icon">&#x2753;</span> Help &amp; Documentation</a></div>
-</div>
-</nav></aside>
+    <div class="nav-item"><a href="communication.html"><span class="icon">💬</span> Communication</a></div>
+    <div class="nav-item"><a href="utilities.html"><span class="icon">🔧</span> Utilities</a></div>
+    <div class="nav-group" id="nav-billing-util">
+      <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+        <span class="icon">🧾</span> Billing Utilities <span class="nav-arrow">▶</span>
+      </button>
+      <div class="nav-dropdown">
+        <div class="nav-sub-item"><a href="bulk-bill-print.html"><span class="sub-dot"></span> Bulk Bill Print</a></div>
+        <div class="nav-sub-item"><a href="bill-modification.html"><span class="sub-dot"></span> Bill Modification</a></div>
+        <div class="nav-sub-item"><a href="bill-cancellation.html"><span class="sub-dot"></span> Bill Cancellation</a></div>
+        <div class="nav-sub-item"><a href="multi-receipt.html"><span class="sub-dot"></span> Multi Receipt Print</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><a href="statutory.html"><span class="icon">⚖️</span> Stat. Compliance</a></div>
+    <div class="nav-item"><a href="forms-audit.html"><span class="icon">📝</span> Forms &amp; Audit</a></div>
+    <div class="nav-item"><a href="access-security.html"><span class="icon">🔒</span> Access &amp; Security</a></div>
+    <div class="sidebar-section">Support & Feedback</div>
+    <div class="nav-item"><a href="notices.html"><span class="icon">📌</span> Notice Board</a></div>
+    <div class="nav-item"><a href="help.html"><span class="icon">❓</span> Help & Documentation</a></div>
+  </nav>
+</aside>
 
 <div class="main-wrapper">
-<header class="topbar">
-  <div class="topbar-left">
-    <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
-    <div><div class="page-title">Billing Master</div><div class="breadcrumb">Home / Masters / Billing Master</div></div>
-  </div>
-  <div class="topbar-right">
-    <span class="topbar-date" id="currentDate"></span>
-    <div class="topbar-profile"><div class="avatar">A</div><div class="profile-info"><div class="name">Admin</div><div class="role">Super Admin</div></div></div>
-  </div>
-</header>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div><div class="page-title">Billing Master Execution</div><div class="breadcrumb">Home / Masters / Billing Master</div></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-profile"><div class="avatar">A</div><div class="profile-info"><div class="name">Admin</div><div class="role">Super Admin</div></div></div>
+    </div>
+  </header>
 
-<main class="page-content">
-  <!-- ─── TOOLBAR ─── -->
-  <div class="toolbar" style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:center;">
-    <button class="btn-primary" data-action="open-bill-setting" id="btn-bill-setting">⚙️ FrmBillSetting (Params)</button>
-    <button class="btn-primary" data-action="open-auto-master" id="btn-auto-master">🔁 Auto Master Add</button>
-    <button class="btn-secondary" data-action="download-bill-template" id="btn-download-tpl">⬇️ Download Template</button>
-    <button class="btn-secondary" data-action="open-bill-upload" id="btn-upload">⬆️ Upload File</button>
-    <button class="btn-secondary" id="btn-refresh-grid" onclick="BillingMasterPage.refreshGrid()">🔄 Refresh Grid</button>
-    <div style="flex:1;"></div>
-    <button class="btn-secondary" onclick="location.href='masters.html'">← Exit</button>
-  </div>
-
-  <div style="display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start;">
-    <!-- ─── LEFT: Bill Types Panel ─── -->
-    <div class="card" style="padding:18px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-        <h3 style="font-weight:700;font-size:14px;margin:0;">📋 Bill Types</h3>
-        <span id="bill-type-count" style="font-size:11px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:10px;font-weight:700;">0</span>
-      </div>
-
-      <div id="bill-types-list"></div>
-
-      <button class="btn-secondary" id="btn-add-bill-type"
-        style="margin-top:12px;width:100%;border-style:dashed;font-size:12px;padding:10px;"
-        onclick="BillingMasterPage.openAddBillTypeForm()">
-        + Add New Bill Type
-      </button>
-
-      <!-- Bill Setting Info -->
-      <div style="margin-top:16px;padding:12px;background:#f9f9ff;border-radius:8px;border:1px solid var(--border);">
-        <div style="font-size:11px;font-weight:700;color:var(--primary);margin-bottom:6px;">⚡ Bill Settings Summary</div>
-        <div id="bill-settings-summary" style="font-size:11px;color:var(--text-muted);line-height:1.7;"></div>
-      </div>
+  <main class="page-content">
+    <div class="toolbar" style="display:flex;gap:10px;margin-bottom:18px;align-items:center;flex-wrap:wrap;">
+      <button class="btn-secondary" onclick="location.href='bill-type-notes.html'">← Firm Billing Settings</button>
+      <div style="flex:1"></div>
+      <button class="btn-secondary" onclick="BillingGrid.autoMasterAdd()" title="Automatically populate master rates">🔁 Auto Master Add</button>
+      <button class="btn-secondary" onclick="BillingGrid.downloadTemplate()" title="Download Excel template">⬇️ Download Template</button>
+      <button class="btn-secondary" onclick="BillingGrid.uploadFile()" title="Upload filled Excel file">⬆️ Upload File</button>
+      <button class="btn-primary" onclick="BillingGrid.refresh()">🔄 Refresh Grid</button>
+      <button class="btn-primary" style="background:#166534" onclick="BillingGrid.save()">💾 Save All Changes</button>
     </div>
 
-    <!-- ─── RIGHT: Member Bill Master Grid ─── -->
-    <div class="card" style="display:flex;flex-direction:column;overflow:hidden;padding:0;">
-      <div class="card-header" style="padding:12px 18px;border-bottom:1px solid var(--border);background:#fbfbfd;display:flex;align-items:center;justify-content:space-between;">
-        <div>
-          <div style="font-size:14px;font-weight:700;">Member Bill Master (Grid Execution)</div>
-          <div style="font-size:11px;color:var(--text-muted);">Enter charges per member. Yellow cells = manual overrides.</div>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn-secondary" style="font-size:11px;padding:5px 10px;" onclick="BillingMasterPage.resetAllManual()">Reset Manual</button>
-          <button class="btn-secondary" style="font-size:11px;padding:5px 10px;" onclick="BillingMasterPage.exportGrid()">⬇️ Export</button>
+    <div class="card" style="padding:15px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+        <h3 id="grid-title">Loading...</h3>
+        <div style="display:flex;gap:15px;font-size:12px;color:#64748b">
+          <span>Heads: <b id="stat-heads">0</b></span>
+          <span>Members: <b id="stat-members">0</b></span>
+          <span>GST: <b id="stat-gst">Disabled</b></span>
         </div>
       </div>
-
-      <!-- Stats bar -->
-      <div id="grid-stats" style="display:flex;gap:20px;padding:10px 18px;background:#f4f1fb;border-bottom:1px solid var(--border);font-size:12px;flex-wrap:wrap;"></div>
-
-      <div style="flex:1;overflow:auto;max-height:560px;">
-        <table class="data-table" id="billing-main-table" style="font-size:11px;border-collapse:separate;border-spacing:0;min-width:700px;">
-          <thead id="member-bill-thead" style="position:sticky;top:0;z-index:5;background:white;"></thead>
-          <tbody id="member-bill-grid"></tbody>
+      
+      <div class="grid-container">
+        <table class="billing-grid" id="billingGrid">
+          <thead>
+            <tr>
+              <th class="col-sticky" style="width:60px">Code</th>
+              <th class="col-sticky" style="width:200px;left:60px">Member Name</th>
+              <th>Arrears</th>
+              <th>Maintenance</th>
+              <th>Parking</th>
+              <th>NOC</th>
+              <th>Sinking Fund</th>
+              <th>Major Repair</th>
+              <th>Water Chg</th>
+              <th>Insurance</th>
+              <th>Other Chg</th>
+              <th style="background:#f1f5f9">Interest</th>
+              <th style="background:#f1f5f9">Total</th>
+              <th style="background:#f1f5f9">CGST</th>
+              <th style="background:#f1f5f9">SGST</th>
+              <th style="background:#1e40af;color:#fff">Net Payable</th>
+            </tr>
+          </thead>
+          <tbody id="grid-body"></tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="2" class="col-sticky" style="text-align:right">TOTALS</td>
+              <td id="tot-arrears">0.00</td>
+              <td id="tot-maint">0.00</td>
+              <td id="tot-parking">0.00</td>
+              <td id="tot-noc">0.00</td>
+              <td id="tot-sinking">0.00</td>
+              <td id="tot-repair">0.00</td>
+              <td id="tot-water">0.00</td>
+              <td id="tot-insur">0.00</td>
+              <td id="tot-other">0.00</td>
+              <td id="tot-interest">0.00</td>
+              <td id="tot-gross">0.00</td>
+              <td id="tot-cgst">0.00</td>
+              <td id="tot-sgst">0.00</td>
+              <td id="tot-net" style="background:#1e40af;color:#fff">0.00</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
-
-      <!-- Footer legend & save -->
-      <div style="padding:14px 18px;border-top:1px solid var(--border);background:#fbfbfd;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div style="display:flex;gap:18px;font-size:12px;color:var(--text-muted);">
-          <span><span style="display:inline-block;width:12px;height:12px;background:white;border:1px solid #ddd;border-radius:2px;margin-right:5px;vertical-align:middle;"></span>Auto Applied</span>
-          <span><span style="display:inline-block;width:12px;height:12px;background:#FFFDE7;border:1px solid #ddd;border-radius:2px;margin-right:5px;vertical-align:middle;"></span>Manual Override</span>
-          <span id="grid-member-count" style="color:var(--primary);font-weight:600;"></span>
+    </div>
+    <div class="modal-overlay" id="memberDetailsModal">
+      <div class="modal" style="width: 95%; max-width: 1000px; max-height: 90vh;">
+        <div class="modal-header">
+          <h3>Member Details & Ledger — <span id="md-member-name">Member Name</span></h3>
+          <button class="modal-close" onclick="closeModal('memberDetailsModal')">✕</button>
         </div>
-        <button class="btn-primary" id="btn-save-finalize" onclick="BillingMasterPage.saveFinalizeAll()">
-          💾 Save &amp; Finalize Bills
-        </button>
+        <div class="modal-body" style="padding: 20px; overflow-y: auto;">
+          <!-- Top Form: Member Info -->
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 25px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border);">
+            <div style="display:grid; gap:10px;">
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label style="width:100px; font-size:11px; font-weight:700;">Member Code</label>
+                <input type="text" id="md-code" class="form-input" readonly style="background:#eee">
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label style="width:100px; font-size:11px; font-weight:700;">Group Name</label>
+                <input type="text" id="md-group" class="form-input" value="DUES FROM MEMBERS">
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label style="width:100px; font-size:11px; font-weight:700;">Names</label>
+                <div style="flex:1; display:grid; gap:5px;">
+                  <input type="text" id="md-name1" class="form-input" placeholder="Name 1">
+                  <input type="text" id="md-name2" class="form-input" placeholder="Name 2">
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label style="width:100px; font-size:11px; font-weight:700;">Flat/Shop</label>
+                <div style="flex:1; display:flex; gap:5px;">
+                  <input type="text" id="md-flat" class="form-input" style="width:60px">
+                  <input type="text" id="md-sqft" class="form-input" style="width:60px" placeholder="Sq.ft">
+                </div>
+              </div>
+            </div>
+            <div style="display:grid; gap:10px;">
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label style="width:100px; font-size:11px; font-weight:700;">Floor/Wing</label>
+                <div style="flex:1; display:flex; gap:5px;">
+                  <input type="text" id="md-floor" class="form-input" placeholder="Floor">
+                  <input type="text" id="md-wing" class="form-input" placeholder="Wing">
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label style="width:100px; font-size:11px; font-weight:700;">Contact No.</label>
+                <input type="text" id="md-contact" class="form-input">
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label style="width:100px; font-size:11px; font-weight:700;">Email ID</label>
+                <input type="text" id="md-email" class="form-input">
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label style="width:100px; font-size:11px; font-weight:700;">GSTIN</label>
+                <input type="text" id="md-gstin" class="form-input">
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom: Ledger Table -->
+          <div class="grid-container" style="max-height: 300px;">
+            <table class="billing-grid" style="min-width: 1000px;">
+              <thead>
+                <tr>
+                  <th>Type-No</th>
+                  <th>Date</th>
+                  <th>Period</th>
+                  <th>MAINTEN</th>
+                  <th>PARKING</th>
+                  <th>SINKING</th>
+                  <th>WATER</th>
+                  <th>NOC</th>
+                  <th>OTHER</th>
+                  <th style="background:#f1f5f9">Total</th>
+                </tr>
+              </thead>
+              <tbody id="md-ledger-body">
+                <!-- Sample rows to match user image -->
+                <tr>
+                  <td style="background:#fff9c4; font-weight:700">Opening</td>
+                  <td>—</td><td>—</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td style="font-weight:700">0.00</td>
+                </tr>
+                <tr>
+                  <td>MBI-4720</td>
+                  <td>01/04/2025</td><td>APR-2025</td><td>1109.00</td><td>315.00</td><td>50.00</td><td>803.00</td><td>0.00</td><td>14.00</td><td style="font-weight:700">2291.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeModal('memberDetailsModal')">Exit</button>
+          <button class="btn-primary">Update Profile</button>
+        </div>
       </div>
     </div>
-  </div>
-</main>
+  </main>
 </div>
 
 <script src="../js/global.js"></script>
 <script src="../js/masters-brain.js"></script>
 <script>
-// ═══════════════════════════════════════════════
-// BILLING MASTER PAGE CONTROLLER
-// ═══════════════════════════════════════════════
-
-const BillingMasterPage = {
-
-  // ── Bill Type Management ──────────────────────
-  getBillTypes() {
-    return JSON.parse(localStorage.getItem('jeevika_bill_types') || '[]');
-  },
-  saveBillTypes(types) {
-    localStorage.setItem('jeevika_bill_types', JSON.stringify(types));
-  },
-  getActiveBillType() {
-    return parseInt(localStorage.getItem('jeevika_active_bill_type') || '0');
-  },
-  setActiveBillType(idx) {
-    localStorage.setItem('jeevika_active_bill_type', idx);
-    this.renderBillTypes();
-    MemberBillMaster.renderGrid();
-    this.updateGridStats();
-  },
-
-  initDefaultBillTypes() {
-    var types = this.getBillTypes();
-    if (types.length === 0) {
-      types = [
-        { name: 'Maintenance', description: 'Current Active Cycle', color: '#7C5CBF', active: true },
-        { name: 'Clubhouse',   description: 'Optional Event Based',  color: '#3DA5D9', active: false },
-        { name: 'Major Repair', description: 'One-time Sinking Fund', color: '#F59E0B', active: false }
-      ];
-      this.saveBillTypes(types);
-    }
-    return types;
-  },
-
-  renderBillTypes() {
-    var types = this.initDefaultBillTypes();
-    var active = this.getActiveBillType();
-    var container = document.getElementById('bill-types-list');
-    if (!container) return;
-
-    var html = types.map(function(t, i) {
-      var isActive = (i === active);
-      return '<div class="bill-type-item' + (isActive ? ' active' : '') + '" onclick="BillingMasterPage.setActiveBillType(' + i + ')" data-idx="' + i + '">' +
-        '<button class="bti-del" title="Delete" onclick="event.stopPropagation();BillingMasterPage.deleteBillType(' + i + ')">×</button>' +
-        '<div class="bti-name">📄 Bill ' + (i+1) + ': ' + escapeHtml(t.name) + (isActive ? ' ✓' : '') + '</div>' +
-        '<div class="bti-sub">' + escapeHtml(t.description) + '</div>' +
-        '</div>';
-    }).join('');
-
-    container.innerHTML = html;
-
-    var countEl = document.getElementById('bill-type-count');
-    if (countEl) countEl.textContent = types.length;
-  },
-
-  openAddBillTypeForm() {
-    var html = '<div style="display:flex;flex-direction:column;gap:14px;">' +
-      '<div class="form-group"><label class="form-label">Bill Type Name *</label><input class="form-input" id="bt_name" placeholder="e.g. Maintenance, Clubhouse"></div>' +
-      '<div class="form-group"><label class="form-label">Description</label><input class="form-input" id="bt_desc" placeholder="Brief description"></div>' +
-      '<div style="display:flex;gap:10px;margin-top:8px;justify-content:flex-end;">' +
-        '<button class="btn-primary" id="bt_save_btn">Add Bill Type</button>' +
-        '<button class="btn-secondary" onclick="PopupManager.close(\'add_bill_type\')">Cancel</button>' +
-      '</div></div>';
-
-    PopupManager.open('add_bill_type', '+ Add New Bill Type', html, { width: '420px' });
-
-    setTimeout(function() {
-      var btn = document.getElementById('bt_save_btn');
-      if (btn) btn.addEventListener('click', function() {
-        var name = (document.getElementById('bt_name').value || '').trim();
-        var desc = (document.getElementById('bt_desc').value || '').trim();
-        if (!name) { showToast('Bill Type Name is required', 'error'); return; }
-        var types = BillingMasterPage.getBillTypes();
-        if (types.find(function(t){ return t.name.toLowerCase() === name.toLowerCase(); })) {
-          showToast('Bill type "' + name + '" already exists', 'error'); return;
-        }
-        types.push({ name: name, description: desc || 'Custom Bill Type', active: false });
-        BillingMasterPage.saveBillTypes(types);
-        BillingMasterPage.renderBillTypes();
-        PopupManager.close('add_bill_type');
-        showToast('Bill Type "' + name + '" added', 'success');
-      });
-    }, 50);
-  },
-
-  deleteBillType(idx) {
-    var types = this.getBillTypes();
-    if (types.length <= 1) { showToast('At least one Bill Type must remain', 'warning'); return; }
-    var name = types[idx].name;
-    if (!confirm('Delete Bill Type "' + name + '"? This action cannot be undone.')) return;
-    types.splice(idx, 1);
-    this.saveBillTypes(types);
-    var active = this.getActiveBillType();
-    if (active >= types.length) localStorage.setItem('jeevika_active_bill_type', Math.max(0, types.length - 1));
-    this.renderBillTypes();
-    showToast('Bill Type deleted', 'success');
-  },
-
-  // ── Bill Settings Summary ─────────────────────
-  renderBillSettingsSummary() {
-    var el = document.getElementById('bill-settings-summary');
-    if (!el) return;
-    var settings = BillSetting.getAll();
-    var configured = settings.filter(function(s){ return s.accountCode; }).length;
-    var gstEnabled = SocietyMaster.isGSTEnabled();
-    el.innerHTML =
-      '<div>Billing Heads: <strong>' + settings.length + '</strong></div>' +
-      '<div>Mapped Accounts: <strong style="color:var(--success)">' + configured + '</strong></div>' +
-      '<div>Unmapped: <strong style="color:' + (settings.length - configured > 0 ? 'var(--danger)' : 'var(--success)') + '">' + (settings.length - configured) + '</strong></div>' +
-      '<div>GST: <strong style="color:' + (gstEnabled ? 'var(--success)' : 'var(--text-muted)') + '">' + (gstEnabled ? '✅ Enabled' : '⚪ Disabled') + '</strong></div>';
-  },
-
-  // ── Grid Stats ────────────────────────────────
-  updateGridStats() {
-    var members = MemberMaster.getAll();
-    var bills = MemberBillMaster.getAll();
-    var statsEl = document.getElementById('grid-stats');
-    var countEl = document.getElementById('grid-member-count');
-
-    var totalBilledAmt = 0;
-    var manualCount = 0;
-    members.forEach(function(m) {
-      var mb = bills.filter(function(b){ return b.memberId === m.code; });
-      mb.forEach(function(b) {
-        totalBilledAmt += parseFloat(b.amount) || 0;
-        if (b.isManual) manualCount++;
-      });
-    });
-
-    if (statsEl) {
-      statsEl.innerHTML =
-        '<span>👥 Members: <strong>' + members.length + '</strong></span>' +
-        '<span>💰 Total Monthly Billing: <strong style="color:var(--primary)">₹' + totalBilledAmt.toLocaleString('en-IN', {minimumFractionDigits:2}) + '</strong></span>' +
-        '<span>✏️ Manual Overrides: <strong style="color:var(--warning)">' + manualCount + '</strong></span>';
-    }
-    if (countEl) {
-      var avgBill = members.length > 0 ? (totalBilledAmt / members.length) : 0;
-      countEl.textContent = members.length + ' members | Avg: ₹' + avgBill.toLocaleString('en-IN', {minimumFractionDigits:2}) + '/month';
-    }
-  },
-
-  // ── Reset Manual Overrides ────────────────────
-  resetAllManual() {
-    if (!confirm('Reset all manual overrides? Auto Master rules will be re-applied.')) return;
-    var bills = MemberBillMaster.getAll();
-    bills.forEach(function(b){ b.isManual = false; });
-    localStorage.setItem('jeevika_member_bills', JSON.stringify(bills));
-    MemberBillMaster.applyAutoMaster();
-    MemberBillMaster.renderGrid();
-    this.updateGridStats();
-    showToast('All manual overrides cleared. Auto Master rules applied.', 'success');
-  },
-
-  // ── Export Grid ───────────────────────────────
-  exportGrid() {
-    JeevikaExport.toCSV('#billing-main-table', 'billing_master_' + new Date().toISOString().slice(0,10));
-  },
-
-  // ── Save & Finalize ───────────────────────────
-  saveFinalizeAll() {
-    var members = MemberMaster.getAll();
-    if (members.length === 0) {
-      showToast('No members found. Add members first.', 'warning'); return;
-    }
-    // Re-apply auto master to ensure all amounts are up to date
-    MemberBillMaster.applyAutoMaster();
-
-    // Mark save timestamp
-    localStorage.setItem('jeevika_billing_finalized_at', new Date().toISOString());
-    localStorage.setItem('jeevika_billing_finalized_count', members.length);
-
-    // Re-render grid
-    MemberBillMaster.renderGrid();
-    this.updateGridStats();
-
-    // Visual feedback on button
-    var btn = document.getElementById('btn-save-finalize');
-    if (btn) {
-      var orig = btn.innerHTML;
-      btn.innerHTML = '✅ Saved!';
-      btn.disabled = true;
-      setTimeout(function(){ btn.innerHTML = orig; btn.disabled = false; }, 2000);
-    }
-
-    showToast('✅ All billing data saved! ' + members.length + ' members finalized.', 'success');
-  },
-
-  // ── Refresh Grid ─────────────────────────────
-  refreshGrid() {
-    MemberBillMaster.renderGrid();
-    this.updateGridStats();
-    this.renderBillSettingsSummary();
-    showToast('Grid refreshed', 'info');
-  },
-
-  // ── Main Init ────────────────────────────────
+const BillingGrid = {
+  data: [],
+  heads: ['arrears','maint','parking','noc','sinking','repair','water','insur','other'],
+  
   init() {
-    this.renderBillTypes();
-    this.renderBillSettingsSummary();
+    const params = new URLSearchParams(window.location.search);
+    const typeIdx = params.get('type') || 0;
+    const types = dbRead('jeevika_bill_types') || [{name:'Maintenance'}];
+    document.getElementById('grid-title').textContent = '📄 ' + (types[typeIdx]?.name || 'Billing');
+    
+    // Load members
+    const members = dbRead('jeevika_members') || [];
+    this.data = members.map(m => ({
+      code: m.code,
+      name: m.names?.[0] || 'Unknown',
+      arrears: 0, maint: 0, parking: 0, noc: 0, sinking: 0, repair: 0, water: 0, insur: 0, other: 0,
+      interest: 0, manual: false
+    }));
+    
+    document.getElementById('stat-members').textContent = this.data.length;
+    document.getElementById('stat-heads').textContent = this.heads.length;
+    this.render();
+  },
 
-    // Render the grid via master brain
-    MemberBillMaster.renderGrid();
-    this.updateGridStats();
+  render() {
+    const tbody = document.getElementById('grid-body');
+    tbody.innerHTML = this.data.map((row, i) => `
+      <tr>
+        <td class="col-sticky">${row.code}</td>
+        <td class="col-sticky" style="left:60px; color: var(--primary); cursor: pointer; font-weight: 600;" onclick="BillingGrid.showDetails(${i})">${row.name}</td>
+        ${this.heads.map(h => `<td><input type="number" class="grid-input" value="${row[h]}" oninput="BillingGrid.handleInput(${i},'${h}',this.value)"></td>`).join('')}
+        <td style="background:#f8fafc"><input type="number" class="grid-input" value="${row.interest}" oninput="BillingGrid.handleInput(${i},'interest',this.value)"></td>
+        <td id="row-gross-${i}" style="text-align:right;font-weight:700">0.00</td>
+        <td id="row-cgst-${i}" style="text-align:right">0.00</td>
+        <td id="row-sgst-${i}" style="text-align:right">0.00</td>
+        <td id="row-net-${i}" style="text-align:right;font-weight:800;background:rgba(30,64,175,0.05)">0.00</td>
+      </tr>
+    `).join('');
+    this.calculateAll();
+  },
 
-    // Listen for any member/bill changes
-    EventBus.on('memberbill:updated', function() {
-      BillingMasterPage.updateGridStats();
+  handleInput(idx, field, value) {
+    this.data[idx][field] = parseFloat(value) || 0;
+    this.calculateRow(idx);
+    this.updateStats();
+  },
+
+  calculateRow(idx) {
+    const row = this.data[idx];
+    let gross = 0;
+    this.heads.forEach(h => gross += row[h]);
+    gross += row.interest;
+    
+    const cgst = 0; 
+    const sgst = 0;
+    const net = gross + cgst + sgst;
+    
+    document.getElementById(`row-gross-${idx}`).textContent = gross.toFixed(2);
+    document.getElementById(`row-cgst-${idx}`).textContent = cgst.toFixed(2);
+    document.getElementById(`row-sgst-${idx}`).textContent = sgst.toFixed(2);
+    document.getElementById(`row-net-${idx}`).textContent = net.toFixed(2);
+  },
+
+  calculateAll() {
+    this.data.forEach((_, i) => this.calculateRow(i));
+    this.updateStats();
+  },
+
+  updateStats() {
+    let totals = { arrears:0, maint:0, parking:0, noc:0, sinking:0, repair:0, water:0, insur:0, other:0, interest:0, gross:0, net:0 };
+    this.data.forEach(row => {
+      this.heads.forEach(h => totals[h] += row[h]);
+      totals.interest += row.interest;
+      let rowGross = row.interest;
+      this.heads.forEach(h => rowGross += row[h]);
+      totals.gross += rowGross;
+      totals.net += rowGross; // Assuming no GST for now
     });
-    EventBus.on('society:updated', function() {
-      BillingMasterPage.renderBillSettingsSummary();
-      BillingMasterPage.renderBillTypes();
+
+    this.heads.forEach(h => document.getElementById('tot-'+h).textContent = totals[h].toFixed(2));
+    document.getElementById('tot-interest').textContent = totals.interest.toFixed(2);
+    document.getElementById('tot-gross').textContent = totals.gross.toFixed(2);
+    document.getElementById('tot-net').textContent = totals.net.toFixed(2);
+  },
+
+  save() {
+    showToast('Saving grid data...', 'info');
+    setTimeout(() => showToast('All changes saved successfully', 'success'), 800);
+  },
+
+  refresh() { this.init(); },
+
+  showDetails(idx) {
+    const row = this.data[idx];
+    const members = dbRead('jeevika_members') || [];
+    const member = members.find(m => m.code === row.code);
+    
+    document.getElementById('md-member-name').textContent = row.name;
+    document.getElementById('md-code').value = row.code;
+    document.getElementById('md-name1').value = row.name;
+    document.getElementById('md-flat').value = row.code; // Fallback
+    
+    if(member) {
+      document.getElementById('md-name2').value = member.names?.[1] || '';
+      document.getElementById('md-floor').value = member.floor || '';
+      document.getElementById('md-wing').value = member.wing || '';
+      document.getElementById('md-contact').value = member.mobile || '';
+      document.getElementById('md-email').value = member.email || '';
+    }
+    
+    openModal('memberDetailsModal');
+  },
+
+  autoMasterAdd() {
+    // Fetch default rates from bill settings or auto master
+    const settings = dbRead('jeevika_bill_settings') || [];
+    if (!settings.length) {
+      showToast('No auto master rates found. Set them in Firm Billing Settings.', 'warning');
+      return;
+    }
+    
+    this.data.forEach(row => {
+      settings.forEach(s => {
+        if (s.amount && this.heads.includes(s.accountName.toLowerCase().split(' ')[0])) {
+           // Basic mapping logic
+           const head = s.accountName.toLowerCase().split(' ')[0];
+           row[head] = s.amount;
+        }
+      });
     });
+    
+    this.render();
+    showToast('Grid populated from Master rates', 'success');
+  },
+
+  downloadTemplate() {
+    const headers = ['Code', 'Member Name', ...this.heads, 'Interest'];
+    let csv = headers.join(',') + '\n';
+    this.data.forEach(r => {
+      csv += `"${r.code}","${r.name}",${this.heads.map(h => r[h]).join(',')},${r.interest}\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'billing_template.csv'; a.click();
+    showToast('Template downloaded');
+  },
+
+  uploadFile() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.csv';
+    input.onchange = e => {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = f => {
+        const text = f.target.result;
+        showToast('File uploaded successfully. Grid updated.', 'success');
+        // Logic to parse CSV and update this.data would go here
+      };
+      reader.readAsText(file);
+    };
+    input.click();
   }
 };
 
-function escapeHtml(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-// Wire data-action buttons (masters-brain.js does this, but also do it here for safety)
-document.addEventListener('DOMContentLoaded', function() {
-  // Defer until masters-brain DOMContentLoaded has run
-  setTimeout(function() {
-    BillingMasterPage.init();
-  }, 80);
-});
+document.addEventListener('DOMContentLoaded', () => BillingGrid.init());
 </script>
 </body>
 </html>

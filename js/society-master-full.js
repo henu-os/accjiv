@@ -125,10 +125,9 @@ const SocietyMasterFull = {
     // Ensure sub-objects exist
     d.shareCapital = d.shareCapital || {};
     d.balanceSheetFooter = d.balanceSheetFooter || [];
-    d.billingRemarksCol1 = d.billingRemarksCol1 || [];
-    d.billingRemarksCol2 = d.billingRemarksCol2 || { lines: [] };
     d.signatures = d.signatures || {};
     d.blastPanel = d.blastPanel || {};
+    d.qrIdentity = d.qrIdentity || {};
 
     return `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:100%;">
@@ -155,18 +154,12 @@ const SocietyMasterFull = {
           ${this._field('P.T.No', 'ptNo', d.ptNo || '')}
           ${this._field('PAN', 'pan', d.pan)}
           ${this._field('TAN', 'tan', d.tan)}
-          <div class="smf-field">
-            <label class="smf-label">Area Unit</label>
-            <select class="smf-input" name="areaUnit">
-              <option value="sqft" ${d.areaUnit==='sqft'?'selected':''}>Sq.Ft</option>
-              <option value="sqmtr" ${d.areaUnit==='sqmtr'?'selected':''}>Sq.Mtr</option>
-            </select>
-          </div>
           ${this._field('Message', 'message', d.message || '', 'full')}
         </div>
 
         <!-- CONDITIONAL YES/NO FLAGS -->
         ${this._sectionHeader('🔧', 'System Feature Flags (YES / NO)', '#059669')}
+        ${this._secOpen()}
         <div class="smf-grid2" style="margin-bottom:12px">
           ${this._yesno('GST Applicable', 'gstEnabled', d.gstEnabled, '⚠ Affects billing system-wide')}
           ${this._yesno('Has TAN Number', 'hasTAN', d.hasTAN, 'Unlocks TDS/TCS fields')}
@@ -177,9 +170,11 @@ const SocietyMasterFull = {
           ${this._yesno('Show Bank Details on Bill', 'showBankOnBill', d.showBankOnBill !== false, '')}
           ${this._yesno('Print QR Code on Bill', 'printQR', d.printQR !== false, '')}
         </div>
+        ${this._secClose()}
 
         <!-- INTEREST SETTING DETAILS -->
         ${this._sectionHeader('📊', 'Interest Setting Details')}
+        ${this._secOpen()}
         <div class="smf-grid2">
           <div class="smf-field">
             <label class="smf-label">Method</label>
@@ -206,9 +201,11 @@ const SocietyMasterFull = {
             </select>
           </div>
         </div>
+        ${this._secClose()}
 
         <!-- BILLING CYCLE INFO -->
         ${this._sectionHeader('📅', 'Billing Cycle Info')}
+        ${this._secOpen()}
         <div class="smf-grid2">
           <div class="smf-field">
             <label class="smf-label">Method</label>
@@ -224,6 +221,7 @@ const SocietyMasterFull = {
           ${this._field('Due Date', 'dueDate', d.dueDate || 20, '', 'number')}
           ${this._field('Particular', 'particular', d.particular || '')}
         </div>
+        ${this._secClose()}
 
         <!-- GST -->
         <div style="margin:10px 0;padding:8px 12px;background:linear-gradient(135deg,#EDE8F8,#F4F1FB);border-radius:8px;border:1px solid #E2DCF5;">
@@ -236,13 +234,16 @@ const SocietyMasterFull = {
 
         <!-- PARKING / NOC -->
         ${this._sectionHeader('🚗', 'Parking / NOC Charges Info')}
+        ${this._secOpen()}
         <div class="smf-grid2">
           ${this._field('Parking', 'parking', d.parking || '')}
           ${this._field('NOC', 'nocCharges', d.nocCharges || '')}
         </div>
+        ${this._secClose()}
 
         <!-- SIGNATURE DETAILS -->
         ${this._sectionHeader('✍️', 'Signature Details')}
+        ${this._secOpen()}
         <table class="smf-sig-table">
           <thead>
             <tr><th style="width:90px;"></th><th>Chairman</th><th>Secretary</th><th>Treasurer</th></tr>
@@ -262,13 +263,16 @@ const SocietyMasterFull = {
             </tr>
           </tbody>
         </table>
+        ${this._secClose()}
 
         <!-- CONTACT PERSON DETAILS -->
         ${this._sectionHeader('👤', 'Contact Person Details')}
+        ${this._secOpen()}
         <div class="smf-grid2">
           ${this._field('Person 1', 'contactPerson1', d.contactPerson1 || '')}
           ${this._field('Person 2', 'contactPerson2', d.contactPerson2 || '')}
         </div>
+        ${this._secClose()}
 
       </div>
 
@@ -277,6 +281,7 @@ const SocietyMasterFull = {
 
         <!-- AUTHORISED SHARE CAPITAL -->
         ${this._sectionHeader('📜', 'Authorised Share Capital Details', '#B91C1C')}
+        ${this._secOpen()}
         <div class="smf-share-capital" style="background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:12px;margin-bottom:14px;">
           <div class="smf-grid2">
             <div class="smf-field" style="grid-column:1/-1;">
@@ -289,47 +294,74 @@ const SocietyMasterFull = {
             </div>
           </div>
         </div>
+        ${this._secClose()}
 
         <!-- BALANCE SHEET FOOTER -->
         ${this._sectionHeader('📄', 'Balance Sheet Footer')}
+        ${this._secOpen()}
         <div style="margin-bottom:14px;">
           ${this._remarkLines('bsf', d.balanceSheetFooter, 6, true)}
         </div>
+        ${this._secClose()}
 
-        <!-- BILLING REMARK (COLUMN 1) -->
-        ${this._sectionHeader('📝', 'Billing Remark (Column 1)')}
-        <div style="margin-bottom:10px;">
-          ${this._remarkLines('br1', d.billingRemarksCol1, 6, true)}
-          <div style="display:flex;align-items:center;gap:16px;margin-top:6px;">
-            <label class="smf-label" style="margin:0;white-space:nowrap;">Linewise Remark</label>
-            <select class="smf-input" name="linewiseRemark" style="width:70px;">
-              <option value="yes" ${d.linewiseRemark !== false?'selected':''}>Yes</option>
-              <option value="no" ${d.linewiseRemark === false?'selected':''}>No</option>
+        <!-- QR & IDENTITY SETTINGS -->
+        ${this._sectionHeader('🔐', 'QR & Identity Settings', '#6D28D9')}
+        ${this._secOpen()}
+        <div style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);border:1px solid #DDD6FE;border-radius:8px;padding:14px;margin-bottom:14px;">
+          <div class="smf-grid2">
+            <div class="smf-field">
+              <label class="smf-label">QR Code Image</label>
+              <input class="smf-input" type="file" name="qrCodeFile" accept="image/png,image/jpeg,image/svg+xml" style="padding:4px 6px;font-size:11px;" onchange="SocietyMasterFull._previewFile(this,'smf_qr_preview')">
+              <div id="smf_qr_preview" style="margin-top:6px;text-align:center;min-height:60px;border:1px dashed #C4BAE8;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;">
+                ${d.qrIdentity.qrCodeData ? '<img src="'+d.qrIdentity.qrCodeData+'" style="max-width:80px;max-height:80px;border-radius:4px;">' : '<span style="font-size:11px;color:#9B95B5;">No QR uploaded</span>'}
+              </div>
+            </div>
+            <div class="smf-field">
+              <label class="smf-label">Society Logo</label>
+              <input class="smf-input" type="file" name="societyLogoFile" accept="image/png,image/jpeg,image/svg+xml" style="padding:4px 6px;font-size:11px;" onchange="SocietyMasterFull._previewFile(this,'smf_logo_preview')">
+              <div id="smf_logo_preview" style="margin-top:6px;text-align:center;min-height:60px;border:1px dashed #C4BAE8;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;">
+                ${d.qrIdentity.logoData ? '<img src="'+d.qrIdentity.logoData+'" style="max-width:80px;max-height:80px;border-radius:4px;">' : '<span style="font-size:11px;color:#9B95B5;">No logo uploaded</span>'}
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:12px;font-weight:700;color:#6D28D9;margin-bottom:6px;">Interest Setting Details</div>
+          <div class="smf-grid2">
+            <div class="smf-field">
+              <label class="smf-label">Interest Rate (%)</label>
+              <input class="smf-input" name="qi_interestRate" type="number" step="0.01" value="${d.qrIdentity.interestRate || d.interestRate || 21}">
+            </div>
+            <div class="smf-field">
+              <label class="smf-label">Interest Type</label>
+              <select class="smf-input" name="qi_interestType">
+                <option value="Simple" ${(d.qrIdentity.interestType||d.interestType||'simple').toLowerCase()==='simple'?'selected':''}>Simple</option>
+                <option value="Compound" ${(d.qrIdentity.interestType||d.interestType||'').toLowerCase()==='compound'?'selected':''}>Compound</option>
+              </select>
+            </div>
+            <div class="smf-field">
+              <label class="smf-label">Grace Period (Days)</label>
+              <input class="smf-input" name="qi_gracePeriod" type="number" value="${d.qrIdentity.gracePeriod || 0}">
+            </div>
+            <div class="smf-field">
+              <label class="smf-label">Applicable On</label>
+              <select class="smf-input" name="qi_applicableOn">
+                <option value="Outstanding" ${(d.qrIdentity.applicableOn||'')==='Outstanding'?'selected':''}>Outstanding</option>
+                <option value="Arrears" ${(d.qrIdentity.applicableOn||'')==='Arrears'?'selected':''}>Arrears</option>
+                <option value="Both" ${(d.qrIdentity.applicableOn||'')==='Both'?'selected':''}>Both</option>
+              </select>
+            </div>
+          </div>
+          <div class="smf-field" style="margin-top:8px;">
+            <label class="smf-label">Starting Year</label>
+            <select class="smf-input" name="qi_startingYear">
+              ${(function(){ var y=new Date().getFullYear()+5, opts=''; for(var i=2000;i<=y;i++) opts+='<option value="'+i+'" '+(i===(d.qrIdentity.startingYear||new Date().getFullYear())?'selected':'')+'>'+i+'</option>'; return opts; })()}
             </select>
           </div>
         </div>
-
-        <!-- BILLING REMARK (COLUMN 2) -->
-        ${this._sectionHeader('📝', 'Billing Remark (Column 2)', '#7C3AED')}
-        <div style="font-size:10px;color:#7C3AED;font-weight:600;margin:-8px 0 6px;padding:2px 8px;background:#EDE9FE;border-radius:4px;display:inline-block;">Not Print on Half Page Bill</div>
-        <div style="margin-bottom:10px;">
-          ${this._remarkLines('br2', (d.billingRemarksCol2 && d.billingRemarksCol2.lines) || [], 6, true)}
-          <div style="display:flex;align-items:center;gap:16px;margin-top:6px;flex-wrap:wrap;">
-            <label class="smf-label" style="margin:0;white-space:nowrap;">Linewise Remark</label>
-            <select class="smf-input" name="br2_linewiseRemark" style="width:70px;">
-              <option value="yes">Yes</option>
-              <option value="no" selected>No</option>
-            </select>
-            <label class="smf-label" style="margin:0;white-space:nowrap;">Print In 2 Columns</label>
-            <select class="smf-input" name="br2_printIn2Columns" style="width:70px;">
-              <option value="no" ${(!d.billingRemarksCol2 || !d.billingRemarksCol2.printIn2Columns)?'selected':''}>No</option>
-              <option value="yes" ${(d.billingRemarksCol2 && d.billingRemarksCol2.printIn2Columns)?'selected':''}>Yes</option>
-            </select>
-          </div>
-        </div>
+        ${this._secClose()}
 
         <!-- BLAST PANEL -->
         ${this._sectionHeader('🚀', 'Blast Panel — Communication Control', '#D97706')}
+        ${this._secOpen()}
         <div class="smf-blast-panel" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FDE68A;border-radius:8px;padding:12px;margin-bottom:14px;">
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
             ${this._blastToggle('blast_whatsapp', '💬 WhatsApp', d.blastPanel.whatsappEnabled)}
@@ -342,6 +374,7 @@ const SocietyMasterFull = {
             <textarea class="smf-input" name="blast_message" rows="2" placeholder="Type default message for communication blast...">${d.blastPanel.defaultMessage || ''}</textarea>
           </div>
         </div>
+        ${this._secClose()}
 
       </div>
     </div>
@@ -365,18 +398,26 @@ const SocietyMasterFull = {
     `;
   },
 
-  // ═══ HELPER: Section Header ═══
+  // ═══ HELPER: Section Header (Collapsible) ═══
   _sectionHeader(icon, title, color) {
     color = color || '#2D1B69';
-    return `<div style="
+    var uid = 'smf_sec_' + Math.random().toString(36).substr(2, 6);
+    return `<div class="smf-section-toggle" onclick="var b=this.nextElementSibling;var open=b.style.display!=='none';b.style.display=open?'none':'block';this.querySelector('.smf-chevron').style.transform=open?'rotate(0deg)':'rotate(90deg)';" style="
       display:flex;align-items:center;gap:8px;
-      margin:12px 0 8px;padding-bottom:4px;
-      border-bottom:2px solid ${color}22;
+      margin:12px 0 4px;padding:6px 8px;
+      border:1px solid ${color}22;border-radius:6px;
+      background:linear-gradient(135deg,${color}08,${color}04);
+      cursor:pointer;user-select:none;transition:background 0.15s;
     ">
       <span style="font-size:15px;">${icon}</span>
-      <span style="font-size:13px;font-weight:700;color:${color};letter-spacing:-0.2px;">${title}</span>
+      <span style="font-size:13px;font-weight:700;color:${color};letter-spacing:-0.2px;flex:1;">${title}</span>
+      <span class="smf-chevron" style="font-size:10px;color:${color};opacity:0.6;transition:transform 0.2s;transform:rotate(90deg);">▶</span>
     </div>`;
   },
+
+  // ═══ HELPER: Section Body Open/Close Tags ═══
+  _secOpen() { return '<div class="smf-section-body" style="display:block;">'; },
+  _secClose() { return '</div>'; },
 
   // ═══ HELPER: Form Field ═══
   _field(label, name, value, span, type) {
@@ -439,6 +480,19 @@ const SocietyMasterFull = {
     return String(str||'').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   },
 
+  // ═══ HELPER: File Upload Preview ═══
+  _previewFile(input, previewId) {
+    var preview = document.getElementById(previewId);
+    if (!preview) return;
+    if (input.files && input.files[0]) {
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        preview.innerHTML = '<img src="' + e.target.result + '" style="max-width:80px;max-height:80px;border-radius:4px;">';
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  },
+
   // ═══ HELPER: YES / NO Toggle field ═══
   _yesno(label, name, value, hint) {
     const isYes = value === true || value === 'yes' || value === 1;
@@ -488,26 +542,15 @@ const SocietyMasterFull = {
       if (text) data.balanceSheetFooter.push({ text, bold });
     }
 
-    // Billing Remarks Col 1
-    data.billingRemarksCol1 = [];
-    for (var i = 0; i < 6; i++) {
-      var text = data['br1_line_' + i] || '';
-      var bold = data['br1_bold_' + i] || false;
-      if (text) data.billingRemarksCol1.push({ text, bold });
-    }
-    data.linewiseRemark = data.linewiseRemark === 'yes';
-
-    // Billing Remarks Col 2
-    var col2Lines = [];
-    for (var i = 0; i < 6; i++) {
-      var text = data['br2_line_' + i] || '';
-      var bold = data['br2_bold_' + i] || false;
-      if (text) col2Lines.push({ text, bold });
-    }
-    data.billingRemarksCol2 = {
-      lines: col2Lines,
-      notPrintOnHalfPageBill: true,
-      printIn2Columns: data.br2_printIn2Columns === 'yes'
+    // QR & Identity Settings
+    data.qrIdentity = {
+      qrCodeData: data._qrCodeData || '',
+      logoData: data._logoData || '',
+      interestRate: parseFloat(data.qi_interestRate) || 21,
+      interestType: data.qi_interestType || 'Simple',
+      gracePeriod: parseInt(data.qi_gracePeriod) || 0,
+      applicableOn: data.qi_applicableOn || 'Outstanding',
+      startingYear: parseInt(data.qi_startingYear) || new Date().getFullYear()
     };
 
     // Signatures
@@ -539,7 +582,7 @@ const SocietyMasterFull = {
     data.treasurerName = data.signatures.treasurerName;
 
     // Clean up temp keys
-    var tempPrefixes = ['bsf_', 'br1_', 'br2_', 'sc_', 'sig_', 'blast_'];
+    var tempPrefixes = ['bsf_', 'sc_', 'sig_', 'blast_', 'qi_', '_qr', '_logo'];
     Object.keys(data).forEach(k => {
       for (var p of tempPrefixes) { if (k.startsWith(p)) { delete data[k]; break; } }
     });
@@ -605,6 +648,28 @@ const SocietyMasterFull = {
     }
 
     // Exit button
+    // File upload data capture for QR & Logo
+    var qrFileInput = popup.querySelector('input[name="qrCodeFile"]');
+    var logoFileInput = popup.querySelector('input[name="societyLogoFile"]');
+    if (qrFileInput) {
+      qrFileInput.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+          var reader = new FileReader();
+          reader.onload = function(e) { popup._qrCodeData = e.target.result; };
+          reader.readAsDataURL(this.files[0]);
+        }
+      });
+    }
+    if (logoFileInput) {
+      logoFileInput.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+          var reader = new FileReader();
+          reader.onload = function(e) { popup._logoData = e.target.result; };
+          reader.readAsDataURL(this.files[0]);
+        }
+      });
+    }
+
     var exitBtn = popup.querySelector('#smf_exit_btn');
     if (exitBtn) {
       exitBtn.addEventListener('click', () => PopupManager.close(popupId));

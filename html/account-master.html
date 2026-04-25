@@ -5,6 +5,12 @@
 <title>Account Master — Jeevika Accounting</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/global.css">
+  <style>
+    /* Prevent Sidebar Blink */
+    #nav-masters .nav-dropdown { display: block !important; }
+    #nav-masters .nav-group-toggle { color: white !important; background: var(--accent) !important; border-left-color: white !important; }
+    #nav-masters .nav-arrow { transform: rotate(90deg) !important; opacity: 1 !important; }
+</style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
@@ -12,16 +18,16 @@
 <nav class="sidebar-nav">
 <div class="nav-item"><a href="dashboard.html"><span class="icon">&#x1F4CA;</span> Dashboard</a></div>
 
-<div class="nav-group" id="nav-masters">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+<div class="nav-group active" id="nav-masters">
+  <button class="nav-group-toggle" tabindex="0" aria-expanded="true">
     <span class="icon">&#x1F4CB;</span> Masters <span class="nav-arrow">&#x25B6;</span>
   </button>
-  <div class="nav-dropdown">
+  <div class="nav-dropdown" style="display:block;">
     <div class="nav-sub-item"><a href="society-master.html"><span class="sub-dot"></span> Society Master</a></div>
     <div class="nav-sub-item"><a href="group-master.html"><span class="sub-dot"></span> Group Master</a></div>
-    <div class="nav-sub-item"><a href="account-master.html"><span class="sub-dot"></span> Account Master</a></div>
+    <div class="nav-sub-item"><a href="account-master.html" class="active"><span class="sub-dot"></span> Account Master</a></div>
     <div class="nav-sub-item"><a href="member-master.html"><span class="sub-dot"></span> Member Master</a></div>
-    <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
+    <div class="nav-sub-item"><a href="bill-type-notes.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
     <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Billing Master</a></div>
     <div class="nav-sub-item"><a href="gst-master.html"><span class="sub-dot"></span> GST Configuration</a></div>
     <div class="nav-sub-item"><a href="bill-print-setup.html"><span class="sub-dot"></span> Bill Printing Setup</a></div>
@@ -86,7 +92,17 @@
 
 <div class="nav-item"><a href="communication.html"><span class="icon">&#x1F4AC;</span> Communication</a></div>
 <div class="nav-item"><a href="utilities.html"><span class="icon">&#x1F527;</span> Utilities</a></div>
-<div class="nav-item"><a href="billing-utilities.html"><span class="icon">&#x1F9FE;</span> Billing Utilities</a></div>
+<div class="nav-group" id="nav-billing-util">
+  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+    <span class="icon">🧾</span> Billing Utilities <span class="nav-arrow">▶</span>
+  </button>
+  <div class="nav-dropdown">
+    <div class="nav-sub-item"><a href="bulk-bill-print.html"><span class="sub-dot"></span> Bulk Bill Print</a></div>
+    <div class="nav-sub-item"><a href="bill-modification.html"><span class="sub-dot"></span> Bill Modification</a></div>
+    <div class="nav-sub-item"><a href="bill-cancellation.html"><span class="sub-dot"></span> Bill Cancellation</a></div>
+    <div class="nav-sub-item"><a href="multi-receipt.html"><span class="sub-dot"></span> Multi Receipt Print</a></div>
+  </div>
+</div>
 <div class="nav-item"><a href="statutory.html"><span class="icon">&#x2696;&#xFE0F;</span> Stat. Compliance</a></div>
 <div class="nav-item"><a href="forms-audit.html"><span class="icon">&#x1F4DD;</span> Forms &amp; Audit</a></div>
 <div class="nav-item"><a href="access-security.html"><span class="icon">&#x1F512;</span> Access &amp; Security</a></div>
@@ -110,18 +126,27 @@
 </header>
 
 <main class="page-content">
-  <div class="table-controls" style="display: flex; align-items: center; gap: 20px; margin-bottom: 15px;">
+  <div class="master-toolbar">
+    <button class="btn-primary" onclick="AccountMaster.openAddForm()"><span>+</span> Add</button>
+    <button class="btn-secondary" id="alterBtn"><span>📝</span> Alter</button>
+    <button class="btn-secondary" id="deleteBtn"><span>🗑️</span> Delete</button>
+    <button class="btn-secondary" onclick="AccountMaster.printList()"><span>🖨️</span> Print List</button>
+    <button class="btn-secondary" id="ledgerBtn"><span>📖</span> Ledger</button>
+    <button class="btn-secondary btn-exit" onclick="location.href='masters.html'"><span>🚪</span> Exit</button>
+    
+    <div style="flex: 1;"></div>
+    
     <div style="display: flex; align-items: center; gap: 10px;">
-      <label class="form-label" style="margin-bottom: 0; font-weight: 700;">Search By Code</label>
-      <input type="text" id="codeSearch" class="form-input" style="width: 120px; padding: 5px 10px;">
+      <label class="form-label" style="margin-bottom: 0; font-weight: 700; white-space: nowrap;">Search By Code</label>
+      <input type="text" id="codeSearch" class="form-input" style="width: 120px; padding: 5px 10px;" placeholder="Search...">
     </div>
-    <div style="font-size: 11px; color: var(--text-muted); display: flex; gap: 15px;">
-      <span>F3 - Namewise List</span> 
-      <span>F4 - CodeWise List</span> 
-      <span>Tab - Next Field</span> 
-      <span>Shift+Tab - Prev. Field</span> 
-      <span>Ctrl+Tab - Exit from Grid</span>
-    </div>
+  </div>
+
+  <div style="margin-bottom: 10px; font-size: 11px; color: var(--text-muted); display: flex; gap: 15px; justify-content: flex-end; padding-right: 10px;">
+    <span>F3 - Namewise List</span> 
+    <span>F4 - CodeWise List</span> 
+    <span>Tab - Next Field</span> 
+    <span>Shift+Tab - Prev. Field</span> 
   </div>
 
   <div class="card" style="margin-bottom:20px; min-height: 450px; display: flex; flex-direction: column;">
@@ -141,15 +166,6 @@
         </tbody>
       </table>
     </div>
-  </div>
-
-  <div class="footer-controls" style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
-    <button class="btn-secondary" style="min-width: 100px;" onclick="AccountMaster.openAddForm()">Add</button>
-    <button class="btn-secondary" style="min-width: 100px;" id="alterBtn">Alter</button>
-    <button class="btn-secondary" style="min-width: 100px;" id="deleteBtn">Delete</button>
-    <button class="btn-secondary" style="min-width: 100px;" onclick="AccountMaster.printList()">Print List</button>
-    <button class="btn-secondary" style="min-width: 100px;" id="ledgerBtn">Show Ledger</button>
-    <button class="btn-secondary" style="min-width: 100px;" onclick="location.href='masters.html'">Exit</button>
   </div>
 </main>
 </div>

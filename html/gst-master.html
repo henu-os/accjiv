@@ -6,6 +6,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/global.css">
 <style>
+    /* Prevent Sidebar Blink */
+    #nav-masters .nav-dropdown { display: block !important; }
+    #nav-masters .nav-group-toggle { color: var(--primary); background: rgba(59, 130, 246, 0.05); }
+    #nav-masters .nav-arrow { transform: rotate(90deg); }
+
 .gst-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700}
 .gst-yes{background:#dcfce7;color:#166534}.gst-no{background:#fee2e2;color:#991b1b}
 .gst-active{background:#dbeafe;color:#1e40af}.gst-exempt{background:#fef3c7;color:#92400e}
@@ -18,29 +23,29 @@
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-logo"><div class="logo-icon">J</div><div class="logo-text"><h2>jeevika</h2><span>accounting</span></div></div>
   <nav class="sidebar-nav">
-<div class="nav-item"><a href="dashboard.html"><span class="icon">&#x1F4CA;</span> Dashboard</a></div>
+    <div class="nav-item"><a href="dashboard.html"><span class="icon">📊</span> Dashboard</a></div>
 
-<div class="nav-group" id="nav-masters">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
-    <span class="icon">&#x1F4CB;</span> Masters <span class="nav-arrow">&#x25B6;</span>
-  </button>
-  <div class="nav-dropdown">
-    <div class="nav-sub-item"><a href="society-master.html"><span class="sub-dot"></span> Society Master</a></div>
-    <div class="nav-sub-item"><a href="group-master.html"><span class="sub-dot"></span> Group Master</a></div>
-    <div class="nav-sub-item"><a href="account-master.html"><span class="sub-dot"></span> Account Master</a></div>
-    <div class="nav-sub-item"><a href="member-master.html"><span class="sub-dot"></span> Member Master</a></div>
-    <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
-    <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Billing Master</a></div>
-    <div class="nav-sub-item"><a href="gst-master.html"><span class="sub-dot"></span> GST Configuration</a></div>
-    <div class="nav-sub-item"><a href="bill-print-setup.html"><span class="sub-dot"></span> Bill Printing Setup</a></div>
-    <div class="nav-sub-item"><a href="opening-balances.html"><span class="sub-dot"></span> Opening Balances</a></div>
-    <div class="nav-sub-item"><a href="opening-bank.html"><span class="sub-dot"></span> Opening Bank Reconciliation</a></div>
-    <div class="nav-sub-item"><a href="committee-master.html"><span class="sub-dot"></span> Committee Master</a></div>
-    <div class="nav-sub-item"><a href="vendor-master.html"><span class="sub-dot"></span> Staff / Vendor Master</a></div>
-    <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> API Setup</a></div>
-    <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> Payment Gateway Setup</a></div>
-  </div>
-</div>
+    <div class="nav-group active" id="nav-masters">
+      <button class="nav-group-toggle" tabindex="0" aria-expanded="true">
+        <span class="icon">📋</span> Masters <span class="nav-arrow">▶</span>
+      </button>
+      <div class="nav-dropdown" style="display:block;">
+        <div class="nav-sub-item"><a href="society-master.html"><span class="sub-dot"></span> Society Master</a></div>
+        <div class="nav-sub-item"><a href="group-master.html"><span class="sub-dot"></span> Group Master</a></div>
+        <div class="nav-sub-item"><a href="account-master.html"><span class="sub-dot"></span> Account Master</a></div>
+        <div class="nav-sub-item"><a href="member-master.html"><span class="sub-dot"></span> Member Master</a></div>
+        <div class="nav-sub-item"><a href="bill-type-notes.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
+        <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Billing Master</a></div>
+        <div class="nav-sub-item"><a href="gst-master.html" class="active"><span class="sub-dot"></span> GST Configuration</a></div>
+        <div class="nav-sub-item"><a href="bill-print-setup.html"><span class="sub-dot"></span> Bill Printing Setup</a></div>
+        <div class="nav-sub-item"><a href="opening-balances.html"><span class="sub-dot"></span> Opening Balances</a></div>
+        <div class="nav-sub-item"><a href="opening-bank.html"><span class="sub-dot"></span> Opening Bank Reconciliation</a></div>
+        <div class="nav-sub-item"><a href="committee-master.html"><span class="sub-dot"></span> Committee Master</a></div>
+        <div class="nav-sub-item"><a href="vendor-master.html"><span class="sub-dot"></span> Staff / Vendor Master</a></div>
+        <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> API Setup</a></div>
+        <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> Payment Gateway Setup</a></div>
+      </div>
+    </div>
 
 <div class="nav-group" id="nav-transactions">
   <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
@@ -94,7 +99,17 @@
 
 <div class="nav-item"><a href="communication.html"><span class="icon">&#x1F4AC;</span> Communication</a></div>
 <div class="nav-item"><a href="utilities.html"><span class="icon">&#x1F527;</span> Utilities</a></div>
-<div class="nav-item"><a href="billing-utilities.html"><span class="icon">&#x1F9FE;</span> Billing Utilities</a></div>
+<div class="nav-group" id="nav-billing-util">
+  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+    <span class="icon">🧾</span> Billing Utilities <span class="nav-arrow">▶</span>
+  </button>
+  <div class="nav-dropdown">
+    <div class="nav-sub-item"><a href="bulk-bill-print.html"><span class="sub-dot"></span> Bulk Bill Print</a></div>
+    <div class="nav-sub-item"><a href="bill-modification.html"><span class="sub-dot"></span> Bill Modification</a></div>
+    <div class="nav-sub-item"><a href="bill-cancellation.html"><span class="sub-dot"></span> Bill Cancellation</a></div>
+    <div class="nav-sub-item"><a href="multi-receipt.html"><span class="sub-dot"></span> Multi Receipt Print</a></div>
+  </div>
+</div>
 <div class="nav-item"><a href="statutory.html"><span class="icon">&#x2696;&#xFE0F;</span> Stat. Compliance</a></div>
 <div class="nav-item"><a href="forms-audit.html"><span class="icon">&#x1F4DD;</span> Forms &amp; Audit</a></div>
 <div class="nav-item"><a href="access-security.html"><span class="icon">&#x1F512;</span> Access &amp; Security</a></div>
@@ -125,7 +140,7 @@
     <div class="btn-group">
       <button class="btn-secondary" onclick="exportGST()">📤 Export</button>
       <button class="btn-primary" onclick="openAddModal()">+ Add GST Head</button>
-      <button class="btn-secondary" onclick="location.href='masters.html'">Exit</button>
+      <button class="btn-secondary" onclick="location.href='dashboard.html'">Exit</button>
     </div>
   </div>
 
@@ -254,7 +269,7 @@
 <script src="../js/masters-brain.js"></script>
 <script src="../js/export-engine.js"></script>
 <script>
-const GST_KEY = 'jeevika_gst_master_society';
+const GST_KEY = 'jeevika_gst_master';
 function getGSTs() { return dbRead(GST_KEY) || []; }
 function saveGSTs(d) { dbWrite(GST_KEY, d); }
 
