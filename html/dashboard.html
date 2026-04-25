@@ -1,143 +1,232 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Dashboard — Jeevika Accounting</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"><link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"><link rel="stylesheet" href="../css/dashboard.css"></head><body><aside class="sidebar" id="sidebar"><div class="sidebar-logo"><div class="logo-icon">J</div><div class="logo-text"><h2>jeevika</h2><span>accounting</span></div></div><nav class="sidebar-nav">
-<div class="nav-item"><a href="dashboard.html"><span class="icon">&#x1F4CA;</span> Dashboard</a></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard — Jeevika Accounting</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css">
+<style>
+  /* Quick-link grid on dashboard */
+  .dash-section { margin-bottom: 28px; }
+  .dash-section h2 { font-size: 14px; font-weight: 800; color: var(--text-primary); margin-bottom: 14px; letter-spacing: 0.5px; text-transform: uppercase; opacity: 0.6; }
+  .quick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .quick-card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(45,27,105,0.1);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--text-primary);
+    box-shadow: 0 1px 4px rgba(45,27,105,0.06);
+  }
+  .quick-card:hover {
+    background: white;
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(45,27,105,0.14);
+    transform: translateY(-1px);
+    color: var(--primary);
+  }
+  .quick-card-icon { font-size: 20px; flex-shrink: 0; }
+  .quick-card-text { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+  .quick-card-sub { font-size: 10.5px; color: var(--text-muted); font-weight: 400; margin-top: 1px; }
 
-<div class="nav-group" id="nav-masters">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
-    <span class="icon">&#x1F4CB;</span> Masters <span class="nav-arrow">&#x25B6;</span>
-  </button>
-  <div class="nav-dropdown">
-    <div class="nav-sub-item"><a href="society-master.html"><span class="sub-dot"></span> Society Master</a></div>
-    <div class="nav-sub-item"><a href="group-master.html"><span class="sub-dot"></span> Group Master</a></div>
-    <div class="nav-sub-item"><a href="account-master.html"><span class="sub-dot"></span> Account Master</a></div>
-    <div class="nav-sub-item"><a href="member-master.html"><span class="sub-dot"></span> Member Master</a></div>
-    <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
-    <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Billing Master</a></div>
-    <div class="nav-sub-item"><a href="gst-master.html"><span class="sub-dot"></span> GST Configuration</a></div>
-    <div class="nav-sub-item"><a href="bill-print-setup.html"><span class="sub-dot"></span> Bill Printing Setup</a></div>
-    <div class="nav-sub-item"><a href="opening-balances.html"><span class="sub-dot"></span> Opening Balances</a></div>
-    <div class="nav-sub-item"><a href="opening-bank.html"><span class="sub-dot"></span> Opening Bank Reconciliation</a></div>
-    <div class="nav-sub-item"><a href="committee-master.html"><span class="sub-dot"></span> Committee Master</a></div>
-    <div class="nav-sub-item"><a href="vendor-master.html"><span class="sub-dot"></span> Staff / Vendor Master</a></div>
-    <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> API Setup</a></div>
-    <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> Payment Gateway Setup</a></div>
-  </div>
+  .section-box {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(45,27,105,0.08);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .section-box-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px; padding-bottom: 12px;
+    border-bottom: 1px solid rgba(45,27,105,0.08);
+  }
+  .section-box-header h3 { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0; }
+  .section-box-header span { font-size: 18px; }
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-icon">J</div><div class="logo-text"><h2>jeevika</h2><span>accounting</span></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-item" id="nav-dashboard"><a href="dashboard.html" class="active"><span class="icon">📊</span> Dashboard</a></div>
+
+    <div class="nav-group" id="nav-masters">
+      <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+        <span class="icon">📋</span> Masters <span class="nav-arrow">▶</span>
+      </button>
+      <div class="nav-dropdown">
+        <div class="nav-sub-item"><a href="society-master.html"><span class="sub-dot"></span> Society Master</a></div>
+        <div class="nav-sub-item"><a href="group-master.html"><span class="sub-dot"></span> Group Master</a></div>
+        <div class="nav-sub-item"><a href="account-master.html"><span class="sub-dot"></span> Account Master</a></div>
+        <div class="nav-sub-item"><a href="member-master.html"><span class="sub-dot"></span> Member Master</a></div>
+        <div class="nav-sub-item"><a href="bill-type-notes.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
+        <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Billing Master</a></div>
+        <div class="nav-sub-item"><a href="gst-master.html"><span class="sub-dot"></span> GST Configuration</a></div>
+        <div class="nav-sub-item"><a href="bill-print-setup.html"><span class="sub-dot"></span> Bill Printing Setup</a></div>
+        <div class="nav-sub-item"><a href="opening-balances.html"><span class="sub-dot"></span> Opening Balances</a></div>
+        <div class="nav-sub-item"><a href="opening-bank.html"><span class="sub-dot"></span> Opening Bank Reconciliation</a></div>
+        <div class="nav-sub-item"><a href="committee-master.html"><span class="sub-dot"></span> Committee Master</a></div>
+        <div class="nav-sub-item"><a href="vendor-master.html"><span class="sub-dot"></span> Staff / Vendor Master</a></div>
+        <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> API Setup</a></div>
+        <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> Payment Gateway Setup</a></div>
+      </div>
+    </div>
+
+    <div class="nav-group" id="nav-transactions">
+      <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+        <span class="icon">💰</span> Transactions <span class="nav-arrow">▶</span>
+      </button>
+      <div class="nav-dropdown">
+        <div class="nav-sub-item"><a href="member-bill.html"><span class="sub-dot"></span> Bill / Invoice Generation</a></div>
+        <div class="nav-sub-item"><a href="member-receipt.html"><span class="sub-dot"></span> Member Receipt Entry</a></div>
+        <div class="nav-sub-item"><a href="cheque-adjustment.html"><span class="sub-dot"></span> Receipt Reversal</a></div>
+        <div class="nav-sub-item"><a href="debit-note.html"><span class="sub-dot"></span> Member Debit Note</a></div>
+        <div class="nav-sub-item"><a href="credit-note.html"><span class="sub-dot"></span> Member Credit Note</a></div>
+        <div class="nav-sub-item"><a href="receipt-voucher.html"><span class="sub-dot"></span> Receipt Voucher</a></div>
+        <div class="nav-sub-item"><a href="payment-voucher.html"><span class="sub-dot"></span> Payment Voucher</a></div>
+        <div class="nav-sub-item"><a href="journal-voucher.html"><span class="sub-dot"></span> Journal Voucher</a></div>
+        <div class="nav-sub-item"><a href="contra-voucher.html"><span class="sub-dot"></span> Contra Voucher</a></div>
+        <div class="nav-sub-item"><a href="member-journal.html"><span class="sub-dot"></span> Member Journal</a></div>
+      </div>
+    </div>
+
+    <div class="nav-group" id="nav-reports">
+      <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+        <span class="icon">📈</span> Reports <span class="nav-arrow">▶</span>
+      </button>
+      <div class="nav-dropdown">
+        <div class="nav-sub-label">Members Reports</div>
+        <div class="nav-sub-item"><a href="member-bill.html"><span class="sub-dot"></span> Print Bill / Invoice</a></div>
+        <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member Register DR/CR</a></div>
+        <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member Register Head-wise</a></div>
+        <div class="nav-sub-item"><a href="outstanding-list.html"><span class="sub-dot"></span> Member Outstanding</a></div>
+        <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member List</a></div>
+        <div class="nav-sub-item"><a href="receipt-register.html"><span class="sub-dot"></span> Member Receipt Register</a></div>
+        <div class="nav-sub-item"><a href="receipt-register.html"><span class="sub-dot"></span> Receipt Reversal Register</a></div>
+        <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Debit Note Register</a></div>
+        <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Credit Note Register</a></div>
+        <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Bill Type Transfer Register</a></div>
+        <div class="nav-sub-label">Financial Reports</div>
+        <div class="nav-sub-item"><a href="payment-register.html"><span class="sub-dot"></span> Other Receipt Register</a></div>
+        <div class="nav-sub-item"><a href="payment-register.html"><span class="sub-dot"></span> Payment Register</a></div>
+        <div class="nav-sub-item"><a href="bank-book.html"><span class="sub-dot"></span> Contra Register</a></div>
+        <div class="nav-sub-item"><a href="journal-voucher.html"><span class="sub-dot"></span> Journal Voucher Register</a></div>
+        <div class="nav-sub-item"><a href="bank-book.html"><span class="sub-dot"></span> Cash &amp; Bank Book</a></div>
+        <div class="nav-sub-item"><a href="account-ledger.html"><span class="sub-dot"></span> General Ledger (GL)</a></div>
+        <div class="nav-sub-item"><a href="monthly-report.html"><span class="sub-dot"></span> Receipt Payment Report</a></div>
+        <div class="nav-sub-item"><a href="trial-balance.html"><span class="sub-dot"></span> Trial Balance</a></div>
+        <div class="nav-sub-item"><a href="income-expenditure.html"><span class="sub-dot"></span> Income &amp; Expenditure</a></div>
+        <div class="nav-sub-item"><a href="balance-sheet.html"><span class="sub-dot"></span> Balance Sheet</a></div>
+        <div class="nav-sub-item"><a href="gst-returns.html"><span class="sub-dot"></span> GST Reports</a></div>
+      </div>
+    </div>
+
+    <div class="nav-group" id="nav-billing-util">
+      <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+        <span class="icon">🧾</span> Billing Utilities <span class="nav-arrow">▶</span>
+      </button>
+      <div class="nav-dropdown">
+        <div class="nav-sub-item"><a href="bulk-bill-print.html"><span class="sub-dot"></span> Bulk Bill Print</a></div>
+        <div class="nav-sub-item"><a href="bill-modification.html"><span class="sub-dot"></span> Bill Modification</a></div>
+        <div class="nav-sub-item"><a href="bill-cancellation.html"><span class="sub-dot"></span> Bill Cancellation</a></div>
+        <div class="nav-sub-item"><a href="multi-receipt.html"><span class="sub-dot"></span> Multi Receipt Print</a></div>
+      </div>
+    </div>
+
+    <div class="nav-item"><a href="communication.html"><span class="icon">💬</span> Communication</a></div>
+    <div class="nav-item"><a href="utilities.html"><span class="icon">🔧</span> Utilities</a></div>
+    <div class="nav-item"><a href="statutory.html"><span class="icon">⚖️</span> Stat. Compliance</a></div>
+    <div class="nav-item"><a href="forms-audit.html"><span class="icon">📝</span> Forms &amp; Audit</a></div>
+    <div class="nav-item"><a href="access-security.html"><span class="icon">🔒</span> Access &amp; Security</a></div>
+    <div class="sidebar-section">Support & Feedback</div>
+    <div class="nav-item"><a href="notices.html"><span class="icon">📌</span> Notice Board</a></div>
+    <div class="nav-item"><a href="help.html"><span class="icon">❓</span> Help &amp; Documentation</a></div>
+  </nav>
+</aside>
+
+<div class="main-wrapper">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div><div class="page-title">Dashboard</div><div class="breadcrumb">Home / Dashboard</div></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-profile"><div class="avatar">A</div><div class="profile-info"><div class="name">Admin</div><div class="role">Super Admin</div></div></div>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- MASTERS TRANSPARENT BOX -->
+    <div class="section-box">
+      <div class="section-box-header">
+        <span>📋</span>
+        <h3>Masters</h3>
+      </div>
+      <div class="quick-grid">
+        <a class="quick-card" href="society-master.html"><span class="quick-card-icon">🏢</span><div class="quick-card-text">Society Master<div class="quick-card-sub">Config & Settings</div></div></a>
+        <a class="quick-card" href="group-master.html"><span class="quick-card-icon">📂</span><div class="quick-card-text">Group Master<div class="quick-card-sub">Account Grouping</div></div></a>
+        <a class="quick-card" href="account-master.html"><span class="quick-card-icon">📖</span><div class="quick-card-text">Account Master<div class="quick-card-sub">Ledger Setup</div></div></a>
+        <a class="quick-card" href="member-master.html"><span class="quick-card-icon">👥</span><div class="quick-card-text">Member Master<div class="quick-card-sub">Flats & Members</div></div></a>
+        <a class="quick-card" href="bill-type-notes.html"><span class="quick-card-icon">⚙️</span><div class="quick-card-text">Bill Type & Notes<div class="quick-card-sub">Firm Bill Setup</div></div></a>
+        <a class="quick-card" href="billing-master.html"><span class="quick-card-icon">🧾</span><div class="quick-card-text">Billing Master<div class="quick-card-sub">Execution Grid</div></div></a>
+        <a class="quick-card" href="gst-master.html"><span class="quick-card-icon">💹</span><div class="quick-card-text">GST Configuration<div class="quick-card-sub">Tax Setup</div></div></a>
+        <a class="quick-card" href="bill-print-setup.html"><span class="quick-card-icon">🖨️</span><div class="quick-card-text">Bill Printing Setup<div class="quick-card-sub">Print Template</div></div></a>
+        <a class="quick-card" href="opening-balances.html"><span class="quick-card-icon">📊</span><div class="quick-card-text">Opening Balances<div class="quick-card-sub">Initial Entries</div></div></a>
+        <a class="quick-card" href="opening-bank.html"><span class="quick-card-icon">🏦</span><div class="quick-card-text">Opening Bank Reco<div class="quick-card-sub">Bank Reconciliation</div></div></a>
+        <a class="quick-card" href="committee-master.html"><span class="quick-card-icon">👔</span><div class="quick-card-text">Committee Master<div class="quick-card-sub">Office Bearers</div></div></a>
+        <a class="quick-card" href="vendor-master.html"><span class="quick-card-icon">🏗️</span><div class="quick-card-text">Staff / Vendor Master<div class="quick-card-sub">Vendors & Staff</div></div></a>
+        <a class="quick-card" href="access-security.html"><span class="quick-card-icon">🔑</span><div class="quick-card-text">API Setup<div class="quick-card-sub">Integrations</div></div></a>
+        <a class="quick-card" href="access-security.html"><span class="quick-card-icon">💳</span><div class="quick-card-text">Payment Gateway<div class="quick-card-sub">Online Payments</div></div></a>
+      </div>
+    </div>
+
+    <!-- TRANSACTIONS TRANSPARENT BOX -->
+    <div class="section-box">
+      <div class="section-box-header">
+        <span>💰</span>
+        <h3>Transactions</h3>
+      </div>
+      <div class="quick-grid">
+        <a class="quick-card" href="member-bill.html"><span class="quick-card-icon">🧾</span><div class="quick-card-text">Bill / Invoice<div class="quick-card-sub">Generate Bills</div></div></a>
+        <a class="quick-card" href="member-receipt.html"><span class="quick-card-icon">💵</span><div class="quick-card-text">Member Receipt<div class="quick-card-sub">Record Payments</div></div></a>
+        <a class="quick-card" href="cheque-adjustment.html"><span class="quick-card-icon">🔄</span><div class="quick-card-text">Receipt Reversal<div class="quick-card-sub">Adjust Entries</div></div></a>
+        <a class="quick-card" href="debit-note.html"><span class="quick-card-icon">📝</span><div class="quick-card-text">Debit Note<div class="quick-card-sub">Member Debit</div></div></a>
+        <a class="quick-card" href="credit-note.html"><span class="quick-card-icon">📋</span><div class="quick-card-text">Credit Note<div class="quick-card-sub">Member Credit</div></div></a>
+        <a class="quick-card" href="receipt-voucher.html"><span class="quick-card-icon">📥</span><div class="quick-card-text">Receipt Voucher<div class="quick-card-sub">Cash/Bank Receipt</div></div></a>
+        <a class="quick-card" href="payment-voucher.html"><span class="quick-card-icon">📤</span><div class="quick-card-text">Payment Voucher<div class="quick-card-sub">Cash/Bank Payment</div></div></a>
+        <a class="quick-card" href="journal-voucher.html"><span class="quick-card-icon">📔</span><div class="quick-card-text">Journal Voucher<div class="quick-card-sub">JV Entry</div></div></a>
+        <a class="quick-card" href="contra-voucher.html"><span class="quick-card-icon">↔️</span><div class="quick-card-text">Contra Voucher<div class="quick-card-sub">Bank Transfer</div></div></a>
+      </div>
+    </div>
+
+    <!-- REPORTS TRANSPARENT BOX -->
+    <div class="section-box">
+      <div class="section-box-header">
+        <span>📈</span>
+        <h3>Reports</h3>
+      </div>
+      <div class="quick-grid">
+        <a class="quick-card" href="trial-balance.html"><span class="quick-card-icon">⚖️</span><div class="quick-card-text">Trial Balance<div class="quick-card-sub">Financial Summary</div></div></a>
+        <a class="quick-card" href="balance-sheet.html"><span class="quick-card-icon">📊</span><div class="quick-card-text">Balance Sheet<div class="quick-card-sub">Assets & Liabilities</div></div></a>
+        <a class="quick-card" href="income-expenditure.html"><span class="quick-card-icon">💹</span><div class="quick-card-text">Income &amp; Expenditure<div class="quick-card-sub">P&L Statement</div></div></a>
+        <a class="quick-card" href="account-ledger.html"><span class="quick-card-icon">📖</span><div class="quick-card-text">Account Ledger<div class="quick-card-sub">Account Wise</div></div></a>
+        <a class="quick-card" href="member-ledger.html"><span class="quick-card-icon">👤</span><div class="quick-card-text">Member Ledger<div class="quick-card-sub">Member Wise</div></div></a>
+        <a class="quick-card" href="outstanding-list.html"><span class="quick-card-icon">🔴</span><div class="quick-card-text">Outstanding List<div class="quick-card-sub">Dues Pending</div></div></a>
+        <a class="quick-card" href="bank-reconciliation.html"><span class="quick-card-icon">🏦</span><div class="quick-card-text">Bank Reconciliation<div class="quick-card-sub">BRS Statement</div></div></a>
+        <a class="quick-card" href="gst-returns.html"><span class="quick-card-icon">🧾</span><div class="quick-card-text">GST Returns<div class="quick-card-sub">Tax Reports</div></div></a>
+        <a class="quick-card" href="interest-calc.html"><span class="quick-card-icon">📐</span><div class="quick-card-text">Interest Calc<div class="quick-card-sub">Due Computation</div></div></a>
+      </div>
+    </div>
+
+  </main>
 </div>
-
-<div class="nav-group" id="nav-transactions">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
-    <span class="icon">&#x1F4B0;</span> Transactions <span class="nav-arrow">&#x25B6;</span>
-  </button>
-  <div class="nav-dropdown">
-    <div class="nav-sub-item"><a href="member-bill.html"><span class="sub-dot"></span> Bill / Invoice Generation</a></div>
-    <div class="nav-sub-item"><a href="member-receipt.html"><span class="sub-dot"></span> Member Receipt Entry</a></div>
-    <div class="nav-sub-item"><a href="cheque-adjustment.html"><span class="sub-dot"></span> Member Receipt Reversal</a></div>
-    <div class="nav-sub-item"><a href="debit-note.html"><span class="sub-dot"></span> Member Debit Note</a></div>
-    <div class="nav-sub-item"><a href="credit-note.html"><span class="sub-dot"></span> Member Credit Note</a></div>
-    <div class="nav-sub-item"><a href="member-journal.html"><span class="sub-dot"></span> Member Bill Type Transfer</a></div>
-    <div class="nav-sub-item"><a href="receipt-voucher.html"><span class="sub-dot"></span> Other Receipt Entry</a></div>
-    <div class="nav-sub-item"><a href="payment-voucher.html"><span class="sub-dot"></span> Payment Entry (Voucher)</a></div>
-    <div class="nav-sub-item"><a href="contra-voucher.html"><span class="sub-dot"></span> Contra Entry</a></div>
-    <div class="nav-sub-item"><a href="journal-voucher.html"><span class="sub-dot"></span> Journal Voucher (JV)</a></div>
-    <div class="nav-sub-item"><a href="bank-reconciliation.html"><span class="sub-dot"></span> Bank Reconciliation</a></div>
-  </div>
-</div>
-
-<div class="nav-group" id="nav-reports">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
-    <span class="icon">&#x1F4C8;</span> Reports <span class="nav-arrow">&#x25B6;</span>
-  </button>
-  <div class="nav-dropdown">
-    <div class="nav-sub-label">Members Reports</div>
-    <div class="nav-sub-item"><a href="member-bill.html"><span class="sub-dot"></span> Print Bill / Invoice</a></div>
-    <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member Register DR/CR</a></div>
-    <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member Register Head-wise</a></div>
-    <div class="nav-sub-item"><a href="outstanding-list.html"><span class="sub-dot"></span> Member Outstanding</a></div>
-    <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member List</a></div>
-    <div class="nav-sub-item"><a href="receipt-register.html"><span class="sub-dot"></span> Member Receipt Register</a></div>
-    <div class="nav-sub-item"><a href="receipt-register.html"><span class="sub-dot"></span> Receipt Reversal Register</a></div>
-    <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Debit Note Register</a></div>
-    <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Credit Note Register</a></div>
-    <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Bill Type Transfer Register</a></div>
-    <div class="nav-sub-label">Financial Reports</div>
-    <div class="nav-sub-item"><a href="payment-register.html"><span class="sub-dot"></span> Other Receipt Register</a></div>
-    <div class="nav-sub-item"><a href="payment-register.html"><span class="sub-dot"></span> Payment Register</a></div>
-    <div class="nav-sub-item"><a href="bank-book.html"><span class="sub-dot"></span> Contra Register</a></div>
-    <div class="nav-sub-item"><a href="journal-voucher.html"><span class="sub-dot"></span> Journal Voucher Register</a></div>
-    <div class="nav-sub-item"><a href="bank-book.html"><span class="sub-dot"></span> Cash &amp; Bank Book</a></div>
-    <div class="nav-sub-item"><a href="account-ledger.html"><span class="sub-dot"></span> General Ledger (GL)</a></div>
-    <div class="nav-sub-item"><a href="monthly-report.html"><span class="sub-dot"></span> Receipt Payment Report</a></div>
-    <div class="nav-sub-item"><a href="trial-balance.html"><span class="sub-dot"></span> Trial Balance</a></div>
-    <div class="nav-sub-item"><a href="income-expenditure.html"><span class="sub-dot"></span> Income &amp; Expenditure</a></div>
-    <div class="nav-sub-item"><a href="balance-sheet.html"><span class="sub-dot"></span> Balance Sheet</a></div>
-    <div class="nav-sub-item"><a href="gst-returns.html"><span class="sub-dot"></span> GST Reports</a></div>
-  </div>
-</div>
-
-<div class="nav-item"><a href="communication.html"><span class="icon">&#x1F4AC;</span> Communication</a></div>
-<div class="nav-item"><a href="utilities.html"><span class="icon">&#x1F527;</span> Utilities</a></div>
-<div class="nav-item"><a href="billing-utilities.html"><span class="icon">&#x1F9FE;</span> Billing Utilities</a></div>
-<div class="nav-item"><a href="statutory.html"><span class="icon">&#x2696;&#xFE0F;</span> Stat. Compliance</a></div>
-<div class="nav-item"><a href="forms-audit.html"><span class="icon">&#x1F4DD;</span> Forms &amp; Audit</a></div>
-<div class="nav-item"><a href="access-security.html"><span class="icon">&#x1F512;</span> Access &amp; Security</a></div>
-<div class="sidebar-section">Support &amp; Feedback</div>
-<div class="sidebar-bottom">
-<div class="nav-item"><a href="notices.html"><span class="icon">&#x1F4CC;</span> Notice Board</a></div>
-<div class="nav-item"><a href="help.html"><span class="icon">&#x2753;</span> Help &amp; Documentation</a></div>
-</div>
-</nav></aside><div class="main-wrapper"><header class="topbar"><div class="topbar-left"><button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div><div class="page-title">Dashboard</div><div class="breadcrumb">Home / Dashboard</div></div></div><div class="topbar-center"><div class="search-wrap"><input type="text" class="search-bar" placeholder="Search..."></div></div><div class="topbar-right"><span class="topbar-date" id="currentDate"></span><button class="topbar-icon">🔔<span class="notif-badge">3</span></button><button class="topbar-icon">⊞</button><button class="topbar-icon">🛡️</button><button class="topbar-icon">✉️</button><button class="topbar-icon">⚙️</button><div class="topbar-profile"><div class="avatar">A</div><div class="profile-info"><div class="name">Admin</div><div class="role">Super Admin</div></div><span style="font-size:10px;color:var(--text-muted)">▼</span></div></div></header><main class="page-content">
-<div class="stats-row">
-<div class="card stat-card"><div class="stat-icon green">💰</div><div class="stat-label">Monthly Income</div><div class="stat-value" data-target="554200">₹0</div><div class="stat-sub">↑ 12.5%</div></div>
-<div class="card stat-card"><div class="stat-icon blue">🏦</div><div class="stat-label">Cash in Bank</div><div class="stat-value" data-target="54315">₹0</div><div class="stat-sub">↑ 8.2%</div></div>
-<div class="card stat-card"><div class="stat-icon red">📋</div><div class="stat-label">Pending Invoices</div><div class="stat-value" data-target="150750">₹0</div><div class="stat-sub">↓ 3.1%</div></div>
-<div class="card stat-card"><div class="stat-icon purple">📈</div><div class="stat-label">Monthly Profit</div><div class="stat-value" data-target="182200">₹0</div><div class="stat-sub">↑ 5.4%</div></div></div>
-
-<div style="display:grid;grid-template-columns:1fr 400px;gap:24px">
-<div class="card" style="text-align:center;padding:24px"><h3 style="font-weight:700;margin-bottom:20px">Overall System Architecture</h3>
-<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center">
-<div style="border:2px solid var(--accent);border-radius:var(--radius-lg);padding:16px;width:180px;text-align:left"><div style="font-weight:700;color:var(--primary)">📋 Masters</div><ul style="font-size:12px;color:var(--text-muted);margin:8px 0 0;padding-left:16px"><li>Member Master</li><li>Account Master</li><li>Billing Setup</li><li>GST Config</li></ul></div>
-<div style="border:2px solid var(--accent);border-radius:var(--radius-lg);padding:16px;width:180px;text-align:left"><div style="font-weight:700;color:var(--primary)">💰 Transactions</div><ul style="font-size:12px;color:var(--text-muted);margin:8px 0 0;padding-left:16px"><li>Bills & Receipts</li><li>Vouchers</li><li>Bank Recon</li><li>Multi Receipt</li></ul></div>
-<div style="width:100px;height:100px;border-radius:50%;background:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;margin:8px"><div style="font-size:24px;font-weight:800">J</div><div style="font-size:10px;font-weight:600">JEEVIKA</div><div style="font-size:8px;opacity:0.8">accounting</div></div>
-<div style="border:2px solid var(--accent);border-radius:var(--radius-lg);padding:16px;width:180px;text-align:left"><div style="font-weight:700;color:var(--primary)">📈 Reports</div><ul style="font-size:12px;color:var(--text-muted);margin:8px 0 0;padding-left:16px"><li>Trial Balance</li><li>Balance Sheet</li><li>I&E Statement</li><li>Outstanding</li></ul></div>
-<div style="border:2px solid var(--accent);border-radius:var(--radius-lg);padding:16px;width:180px;text-align:left"><div style="font-weight:700;color:var(--primary)">🔧 Utilities</div><ul style="font-size:12px;color:var(--text-muted);margin:8px 0 0;padding-left:16px"><li>Transfer</li><li>Import/Export</li><li>Interest Calc</li><li>Rebuild</li></ul></div>
-<div style="border:2px solid var(--accent);border-radius:var(--radius-lg);padding:16px;width:180px;text-align:left"><div style="font-weight:700;color:var(--primary)">💬 Communications</div><ul style="font-size:12px;color:var(--text-muted);margin:8px 0 0;padding-left:16px"><li>WhatsApp</li><li>Email</li><li>RCS</li><li>Reminders</li></ul></div>
-<div style="border:2px solid var(--accent);border-radius:var(--radius-lg);padding:16px;width:180px;text-align:left"><div style="font-weight:700;color:var(--primary)">🔐 RBAC</div><ul style="font-size:12px;color:var(--text-muted);margin:8px 0 0;padding-left:16px"><li>Roles</li><li>Permissions</li><li>Users</li><li>Audit Trail</li></ul></div>
-</div></div>
-
-<div style="display:flex;flex-direction:column;gap:20px">
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="font-weight:700">Outstanding</h3><a href="outstanding-list.html" style="font-size:12px;color:var(--accent)">Next →</a></div>
-<div style="display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="width:36px;height:36px;font-size:11px;background:var(--accent-soft);color:var(--primary)">AS</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Aman Salvi</div><div style="font-size:11px;color:var(--text-muted)">A-101 · M001</div></div><div style="text-align:right"><div class="amount" style="color:var(--danger);font-weight:700">₹15,500</div><div style="font-size:10px;color:var(--text-muted)">Due: 10 Apr</div></div></div>
-<div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="width:36px;height:36px;font-size:11px;background:#FEE2E2;color:var(--danger)">PS</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Priya Sharma</div><div style="font-size:11px;color:var(--text-muted)">B-205 · M002</div></div><div style="text-align:right"><div class="amount" style="color:var(--danger);font-weight:700">₹85,000</div><div style="font-size:10px;color:var(--text-muted)">Due: 10 Mar</div></div></div>
-<div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="width:36px;height:36px;font-size:11px;background:#FEF3C7;color:var(--warning)">RP</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Rajesh Patil</div><div style="font-size:11px;color:var(--text-muted)">C-302 · M003</div></div><div style="text-align:right"><div class="amount" style="color:var(--danger);font-weight:700">₹42,300</div><div style="font-size:10px;color:var(--text-muted)">Due: 10 Feb</div></div></div>
-</div></div>
-<div class="card"><h3 style="font-weight:700;margin-bottom:12px">Income Sources</h3><canvas id="incChart" height="200"></canvas></div>
-</div></div></main></div><script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script><script src="https://cdn.jsdelivr.net/npm/flatpickr"></script><script src="../js/global.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><script src="../js/sample-data.js"></script><script src="../js/dashboard.js"></script>
-<script>
-  // Add Seed button to topbar dynamically if not present
-  document.addEventListener('DOMContentLoaded', () => {
-    const topbarRight = document.querySelector('.topbar-right');
-    if (topbarRight) {
-      const seedBtn = document.createElement('button');
-      seedBtn.className = 'topbar-icon';
-      seedBtn.title = 'Seed Sample Data';
-      seedBtn.style.background = 'var(--primary)';
-      seedBtn.style.color = '#fff';
-      seedBtn.style.borderRadius = '6px';
-      seedBtn.style.padding = '0 12px';
-      seedBtn.style.fontSize = '12px';
-      seedBtn.style.fontWeight = '700';
-      seedBtn.style.width = 'auto';
-      seedBtn.style.height = '32px';
-      seedBtn.style.marginRight = '10px';
-      seedBtn.textContent = 'Seed Data';
-      seedBtn.onclick = () => {
-        if(confirm('This will populate sample data. Existing data for some modules might be overwritten. Continue?')) {
-          SampleDataSeeder.seedAll();
-          location.reload();
-        }
-      };
-      topbarRight.insertBefore(seedBtn, topbarRight.firstChild);
-    }
-  });
-</script>
-</body></html>
+<script src="../js/global.js"></script>
+</body>
+</html>

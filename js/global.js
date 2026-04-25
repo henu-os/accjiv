@@ -81,51 +81,123 @@ JeevikaAuth.init();
   if (el) el.textContent = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 })();
 
-// ─── ACTIVE NAV HIGHLIGHTING ───
-document.querySelectorAll('.sidebar-nav a').forEach(link => {
-  const href = link.getAttribute('href');
-  const page = window.location.pathname.split('/').pop();
-  if (href === page) {
-    document.querySelectorAll('.sidebar-nav a').forEach(l => l.classList.remove('active'));
-    link.classList.add('active');
-  }
-});
 
-// ─── SIDEBAR DROPDOWN/ACCORDION ───
+
+// ─── SIDEBAR ACCORDION — CSS-FIRST, ALL GROUPS, ZERO FLICKER ───
 function initSidebarDropdowns() {
   const page = window.location.pathname.split('/').pop();
 
   document.querySelectorAll('.nav-group').forEach(group => {
-    const toggle = group.querySelector('.nav-group-toggle');
+    const toggle   = group.querySelector('.nav-group-toggle');
     const dropdown = group.querySelector('.nav-dropdown');
     if (!toggle || !dropdown) return;
 
-    // Auto-open the group containing the active page
-    const activeLink = dropdown.querySelector(`a[href="${page}"]`);
-    if (activeLink) {
-      activeLink.classList.add('active');
-      group.classList.add('open');
-      toggle.classList.add('active');
+    // Detect should-open state from 3 signals (CSS handles visual, JS syncs class):
+    const isActive    = group.classList.contains('active');       // set in HTML
+    const hasPageLink = !!dropdown.querySelector('a[href="' + page + '"]');
+    const isInline    = dropdown.style.display === 'block';
+
+    // Mark active link
+    if (hasPageLink) {
+      dropdown.querySelector('a[href="' + page + '"]').classList.add('active');
     }
 
-    // Click to toggle
-    toggle.addEventListener('click', () => {
+    // Sync 'open' class so CSS toggle animations work correctly
+    if (isActive || hasPageLink || isInline) {
+      group.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    // Click handler
+    toggle.addEventListener('click', (e) => {
       const isOpen = group.classList.contains('open');
-      // Close all other groups
+
+      // Close other open groups (optional, but keep it for clean UI)
       document.querySelectorAll('.nav-group.open').forEach(g => {
-        if (g !== group) {
-          g.classList.remove('open');
-          g.querySelector('.nav-group-toggle')?.classList.remove('active');
-        }
+        if (g === group) return;
+        g.classList.remove('open');
+        g.querySelector('.nav-group-toggle')?.setAttribute('aria-expanded', 'false');
       });
-      group.classList.toggle('open', !isOpen);
-      toggle.classList.toggle('active', !isOpen);
+
+      if (isOpen) {
+        group.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      } else {
+        group.classList.add('open');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
     });
 
-    // Keyboard: Enter / Space to toggle
     toggle.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle.click(); }
     });
+  });
+
+  initReportsSubAccordion();
+}
+
+function initReportsSubAccordion() {
+  const reportsDD = document.querySelector('#nav-reports .nav-dropdown');
+  if (!reportsDD) return;
+
+  const labels = reportsDD.querySelectorAll('.nav-sub-label');
+  if (!labels.length) return;
+
+  // Build sub-groups: each label + its following nav-sub-items
+  labels.forEach(label => {
+    // Create sub-group wrapper
+    const subGroup = document.createElement('div');
+    subGroup.className = 'nav-sub-group';
+
+    // Create clickable toggle header
+    const subToggle = document.createElement('div');
+    subToggle.className = 'nav-sub-group-toggle';
+    subToggle.innerHTML = label.innerHTML + ' <span class="nav-sub-arrow">▶</span>';
+
+    // Collect all sibling nav-sub-items until next label or end
+    const subItems = [];
+    let sibling = label.nextElementSibling;
+    while (sibling && !sibling.classList.contains('nav-sub-label')) {
+      if (sibling.classList.contains('nav-sub-item')) subItems.push(sibling);
+      sibling = sibling.nextElementSibling;
+    }
+
+    // Create collapsible container
+    const subContent = document.createElement('div');
+    subContent.className = 'nav-sub-content open'; // default open
+    subItems.forEach(item => subContent.appendChild(item));
+
+    subGroup.appendChild(subToggle);
+    subGroup.appendChild(subContent);
+
+    // Replace label with sub-group
+    label.parentNode.insertBefore(subGroup, label);
+    label.remove();
+
+    // Check if any item in this sub-group is active
+    const hasActive = subContent.querySelector('a.active');
+    if (!hasActive) {
+      // Start collapsed if no active item
+      subContent.classList.remove('open');
+    }
+
+    // Toggle click
+    subToggle.addEventListener('click', () => {
+      const isOpen = subContent.classList.contains('open');
+      if (isOpen) {
+        subContent.classList.remove('open');
+        subToggle.querySelector('.nav-sub-arrow').style.transform = 'rotate(0deg)';
+      } else {
+        subContent.classList.add('open');
+        subToggle.querySelector('.nav-sub-arrow').style.transform = 'rotate(90deg)';
+      }
+    });
+
+    // Set arrow rotation if open
+    if (hasActive || subContent.classList.contains('open')) {
+      const arr = subToggle.querySelector('.nav-sub-arrow');
+      if (arr) arr.style.transform = 'rotate(90deg)';
+    }
   });
 }
 

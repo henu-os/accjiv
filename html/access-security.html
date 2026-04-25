@@ -1,16 +1,23 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Access & Security — Jeevika Accounting</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"><link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"></head><body><aside class="sidebar" id="sidebar"><div class="sidebar-logo"><div class="logo-icon">J</div><div class="logo-text"><h2>jeevika</h2><span>accounting</span></div></div><nav class="sidebar-nav">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Access & Security — Jeevika Accounting</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/global.css">
+  <style>
+    /* Prevent Sidebar Blink */
+    #nav-masters .nav-dropdown { display: block !important; }
+    #nav-masters .nav-group-toggle { color: white !important; background: var(--accent) !important; border-left-color: white !important; }
+    #nav-masters .nav-arrow { transform: rotate(90deg) !important; opacity: 1 !important; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"><link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"></head><body><aside class="sidebar" id="sidebar"><div class="sidebar-logo"><div class="logo-icon">J</div><div class="logo-text"><h2>jeevika</h2><span>accounting</span></div></div><nav class="sidebar-nav">
 <div class="nav-item"><a href="dashboard.html"><span class="icon">&#x1F4CA;</span> Dashboard</a></div>
 
-<div class="nav-group" id="nav-masters">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+<div class="nav-group active" id="nav-masters">
+  <button class="nav-group-toggle" tabindex="0" aria-expanded="true">
     <span class="icon">&#x1F4CB;</span> Masters <span class="nav-arrow">&#x25B6;</span>
   </button>
-  <div class="nav-dropdown">
+  <div class="nav-dropdown" style="display:block;">
     <div class="nav-sub-item"><a href="society-master.html"><span class="sub-dot"></span> Society Master</a></div>
     <div class="nav-sub-item"><a href="group-master.html"><span class="sub-dot"></span> Group Master</a></div>
     <div class="nav-sub-item"><a href="account-master.html"><span class="sub-dot"></span> Account Master</a></div>
     <div class="nav-sub-item"><a href="member-master.html"><span class="sub-dot"></span> Member Master</a></div>
-    <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
+    <div class="nav-sub-item"><a href="bill-type-notes.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
     <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Billing Master</a></div>
     <div class="nav-sub-item"><a href="gst-master.html"><span class="sub-dot"></span> GST Configuration</a></div>
     <div class="nav-sub-item"><a href="bill-print-setup.html"><span class="sub-dot"></span> Bill Printing Setup</a></div>
@@ -18,7 +25,7 @@
     <div class="nav-sub-item"><a href="opening-bank.html"><span class="sub-dot"></span> Opening Bank Reconciliation</a></div>
     <div class="nav-sub-item"><a href="committee-master.html"><span class="sub-dot"></span> Committee Master</a></div>
     <div class="nav-sub-item"><a href="vendor-master.html"><span class="sub-dot"></span> Staff / Vendor Master</a></div>
-    <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> API Setup</a></div>
+    <div class="nav-sub-item"><a href="access-security.html" class="active"><span class="sub-dot"></span> API Setup</a></div>
     <div class="nav-sub-item"><a href="access-security.html"><span class="sub-dot"></span> Payment Gateway Setup</a></div>
   </div>
 </div>
@@ -75,10 +82,20 @@
 
 <div class="nav-item"><a href="communication.html"><span class="icon">&#x1F4AC;</span> Communication</a></div>
 <div class="nav-item"><a href="utilities.html"><span class="icon">&#x1F527;</span> Utilities</a></div>
-<div class="nav-item"><a href="billing-utilities.html"><span class="icon">&#x1F9FE;</span> Billing Utilities</a></div>
+<div class="nav-group" id="nav-billing-util">
+  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+    <span class="icon">🧾</span> Billing Utilities <span class="nav-arrow">▶</span>
+  </button>
+  <div class="nav-dropdown">
+    <div class="nav-sub-item"><a href="bulk-bill-print.html"><span class="sub-dot"></span> Bulk Bill Print</a></div>
+    <div class="nav-sub-item"><a href="bill-modification.html"><span class="sub-dot"></span> Bill Modification</a></div>
+    <div class="nav-sub-item"><a href="bill-cancellation.html"><span class="sub-dot"></span> Bill Cancellation</a></div>
+    <div class="nav-sub-item"><a href="multi-receipt.html"><span class="sub-dot"></span> Multi Receipt Print</a></div>
+  </div>
+</div>
 <div class="nav-item"><a href="statutory.html"><span class="icon">&#x2696;&#xFE0F;</span> Stat. Compliance</a></div>
 <div class="nav-item"><a href="forms-audit.html"><span class="icon">&#x1F4DD;</span> Forms &amp; Audit</a></div>
-<div class="nav-item"><a href="access-security.html"><span class="icon">&#x1F512;</span> Access &amp; Security</a></div>
+<div class="nav-item"><a href="access-security.html" class="active"><span class="icon">&#x1F512;</span> Access &amp; Security</a></div>
 <div class="sidebar-section">Support &amp; Feedback</div>
 <div class="sidebar-bottom">
 <div class="nav-item"><a href="notices.html"><span class="icon">&#x1F4CC;</span> Notice Board</a></div>
@@ -86,7 +103,12 @@
 </div>
 </nav></aside><div class="main-wrapper"><header class="topbar"><div class="topbar-left"><button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div><div class="page-title">Access & Security</div><div class="breadcrumb">Home / Access & Security</div></div></div><div class="topbar-center"><div class="search-wrap"><input type="text" class="search-bar" placeholder="Search..."></div></div><div class="topbar-right"><span class="topbar-date" id="currentDate"></span><button class="topbar-icon">🔔</button><button class="topbar-icon">⊞</button><button class="topbar-icon">⚙️</button><div class="topbar-profile"><div class="avatar">A</div><div class="profile-info"><div class="name">Admin</div><div class="role">Super Admin</div></div></div></div></header><main class="page-content">
 <div class="page-header"><div><h1>Access & Security</h1><p>Role-based access control</p></div></div>
-<div class="tabs" style="margin-bottom:20px"><button class="tab-btn active" data-tab-btn="ac" data-tab="acRoles" onclick="switchTab('ac','acRoles')">Roles</button><button class="tab-btn" data-tab-btn="ac" data-tab="acUsers" onclick="switchTab('ac','acUsers')">Users</button><button class="tab-btn" data-tab-btn="ac" data-tab="acPerms" onclick="switchTab('ac','acPerms')">Permissions</button></div>
+<div class="tabs" style="margin-bottom:20px">
+  <button class="tab-btn active" data-tab-btn="ac" data-tab="acRoles" onclick="switchTab('ac','acRoles')">Roles</button>
+  <button class="tab-btn" data-tab-btn="ac" data-tab="acUsers" onclick="switchTab('ac','acUsers')">Users</button>
+  <button class="tab-btn" data-tab-btn="ac" data-tab="acPerms" onclick="switchTab('ac','acPerms')">Permissions</button>
+  <button class="tab-btn" data-tab-btn="ac" data-tab="acSAPanel" onclick="switchTab('ac','acSAPanel')">SA Panel</button>
+</div>
 <div id="acRoles" class="tab-content active" data-tab-group="ac"><div class="card">
 <div class="card-header"><h3>Roles</h3><button class="btn-primary" onclick="openModal('roleModal')">+ Add Role</button></div>
 <table class="data-table"><thead><tr><th>Role</th><th>Description</th><th>Users</th><th>Permissions</th><th>Actions</th></tr></thead><tbody>
@@ -110,5 +132,44 @@
 <tr><td style="font-weight:600">Utilities</td><td>✅ Full</td><td>👁️ View</td><td>❌</td><td>❌</td></tr>
 <tr><td style="font-weight:600">Access & Security</td><td>✅ Full</td><td>❌</td><td>❌</td><td>❌</td></tr>
 </tbody></table></div></div>
+
+<div id="acSAPanel" class="tab-content" data-tab-group="ac">
+  <div class="card">
+    <div class="card-header">
+      <h3>SA Panel — Society Assignment</h3>
+      <button class="btn-primary" onclick="showToast('Feature coming soon')">+ Assign Society</button>
+    </div>
+    <div style="margin-bottom: 15px; font-size: 12px; color: var(--text-muted);">
+      Manage which Super Admin or Society Admin has access to specific Societies.
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Society Assigned</th>
+          <th>Role in Society</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:600">Admin</td>
+          <td>Green Valley Residency</td>
+          <td><span class="badge badge-purple">Super Admin</span></td>
+          <td><span class="badge badge-success">Active</span></td>
+          <td><button class="btn-icon">✏️</button></td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Ramesh</td>
+          <td>Sunrise Towers</td>
+          <td><span class="badge badge-info">Society Admin</span></td>
+          <td><span class="badge badge-success">Active</span></td>
+          <td><button class="btn-icon">✏️</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 <div class="modal-overlay" id="roleModal"><div class="modal"><div class="modal-header"><h3>Add Role</h3><button class="modal-close" onclick="closeModal('roleModal')">✕</button></div><div class="modal-body"><div class="form-group"><label class="form-label">Role Name</label><input type="text" class="form-input"></div><div class="form-group"><label class="form-label">Description</label><textarea class="form-input" rows="2"></textarea></div></div><div class="modal-footer"><button class="btn-secondary" onclick="closeModal('roleModal')">Cancel</button><button class="btn-primary" onclick="showToast('Role created');closeModal('roleModal')">Save</button></div></div></div>
 <div class="modal-overlay" id="userModal"><div class="modal"><div class="modal-header"><h3>Add User</h3><button class="modal-close" onclick="closeModal('userModal')">✕</button></div><div class="modal-body"><div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input"></div><div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input"></div><div class="form-group"><label class="form-label">Role</label><select class="form-input"><option>Accountant</option><option>Committee</option><option>Data Entry</option></select></div><div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input"></div></div><div class="modal-footer"><button class="btn-secondary" onclick="closeModal('userModal')">Cancel</button><button class="btn-primary" onclick="showToast('User created');closeModal('userModal')">Save</button></div></div></div></main></div><script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script><script src="https://cdn.jsdelivr.net/npm/flatpickr"></script><script src="../js/global.js"></script></body></html>

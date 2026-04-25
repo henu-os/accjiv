@@ -6,8 +6,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/global.css">
 <style>
+  /* Prevent Sidebar Blink */
+  #nav-transactions .nav-dropdown { display: block !important; }
+  #nav-transactions .nav-group-toggle { color: var(--primary); background: rgba(59, 130, 246, 0.05); }
+  #nav-transactions .nav-arrow { transform: rotate(90deg); }
+
 .action-sidebar{display:flex;flex-direction:column;gap:6px;padding-top:8px;min-width:140px}
 .action-sidebar button{width:100%;text-align:center;padding:7px 10px;font-size:12px;border-radius:6px}
+.btn-action{width:100%;padding:10px;border-radius:6px;border:1px solid var(--border);background:#f8f9fa;cursor:pointer;font-weight:600;text-align:left;font-family:inherit;font-size:13px;transition:background 0.15s;}
+.btn-action:hover{background:#e9ecef;}
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center}
 .modal-overlay.open{display:flex}
 .modal-box{background:#fff;border-radius:12px;padding:28px;width:420px;max-width:95vw;box-shadow:0 8px 40px rgba(45,27,105,.22)}
@@ -31,7 +38,7 @@
     <div class="nav-sub-item"><a href="group-master.html"><span class="sub-dot"></span> Group Master</a></div>
     <div class="nav-sub-item"><a href="account-master.html"><span class="sub-dot"></span> Account Master</a></div>
     <div class="nav-sub-item"><a href="member-master.html"><span class="sub-dot"></span> Member Master</a></div>
-    <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
+    <div class="nav-sub-item"><a href="bill-type-notes.html"><span class="sub-dot"></span> Bill Type &amp; Notes Master</a></div>
     <div class="nav-sub-item"><a href="billing-master.html"><span class="sub-dot"></span> Billing Master</a></div>
     <div class="nav-sub-item"><a href="gst-master.html"><span class="sub-dot"></span> GST Configuration</a></div>
     <div class="nav-sub-item"><a href="bill-print-setup.html"><span class="sub-dot"></span> Bill Printing Setup</a></div>
@@ -44,12 +51,12 @@
   </div>
 </div>
 
-<div class="nav-group" id="nav-transactions">
-  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+<div class="nav-group active" id="nav-transactions">
+  <button class="nav-group-toggle" tabindex="0" aria-expanded="true">
     <span class="icon">&#x1F4B0;</span> Transactions <span class="nav-arrow">&#x25B6;</span>
   </button>
-  <div class="nav-dropdown">
-    <div class="nav-sub-item"><a href="member-bill.html"><span class="sub-dot"></span> Bill / Invoice Generation</a></div>
+  <div class="nav-dropdown" style="display:block;">
+    <div class="nav-sub-item"><a href="member-bill.html" class="active"><span class="sub-dot"></span> Bill / Invoice Generation</a></div>
     <div class="nav-sub-item"><a href="member-receipt.html"><span class="sub-dot"></span> Member Receipt Entry</a></div>
     <div class="nav-sub-item"><a href="cheque-adjustment.html"><span class="sub-dot"></span> Member Receipt Reversal</a></div>
     <div class="nav-sub-item"><a href="debit-note.html"><span class="sub-dot"></span> Member Debit Note</a></div>
@@ -68,35 +75,59 @@
     <span class="icon">&#x1F4C8;</span> Reports <span class="nav-arrow">&#x25B6;</span>
   </button>
   <div class="nav-dropdown">
-    <div class="nav-sub-label">Members Reports</div>
-    <div class="nav-sub-item"><a href="member-bill.html"><span class="sub-dot"></span> Print Bill / Invoice</a></div>
-    <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member Register DR/CR</a></div>
-    <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member Register Head-wise</a></div>
-    <div class="nav-sub-item"><a href="outstanding-list.html"><span class="sub-dot"></span> Member Outstanding</a></div>
-    <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member List</a></div>
-    <div class="nav-sub-item"><a href="receipt-register.html"><span class="sub-dot"></span> Member Receipt Register</a></div>
-    <div class="nav-sub-item"><a href="receipt-register.html"><span class="sub-dot"></span> Receipt Reversal Register</a></div>
-    <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Debit Note Register</a></div>
-    <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Credit Note Register</a></div>
-    <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Bill Type Transfer Register</a></div>
-    <div class="nav-sub-label">Financial Reports</div>
-    <div class="nav-sub-item"><a href="payment-register.html"><span class="sub-dot"></span> Other Receipt Register</a></div>
-    <div class="nav-sub-item"><a href="payment-register.html"><span class="sub-dot"></span> Payment Register</a></div>
-    <div class="nav-sub-item"><a href="bank-book.html"><span class="sub-dot"></span> Contra Register</a></div>
-    <div class="nav-sub-item"><a href="journal-voucher.html"><span class="sub-dot"></span> Journal Voucher Register</a></div>
-    <div class="nav-sub-item"><a href="bank-book.html"><span class="sub-dot"></span> Cash &amp; Bank Book</a></div>
-    <div class="nav-sub-item"><a href="account-ledger.html"><span class="sub-dot"></span> General Ledger (GL)</a></div>
-    <div class="nav-sub-item"><a href="monthly-report.html"><span class="sub-dot"></span> Receipt Payment Report</a></div>
-    <div class="nav-sub-item"><a href="trial-balance.html"><span class="sub-dot"></span> Trial Balance</a></div>
-    <div class="nav-sub-item"><a href="income-expenditure.html"><span class="sub-dot"></span> Income &amp; Expenditure</a></div>
-    <div class="nav-sub-item"><a href="balance-sheet.html"><span class="sub-dot"></span> Balance Sheet</a></div>
-    <div class="nav-sub-item"><a href="gst-returns.html"><span class="sub-dot"></span> GST Reports</a></div>
+    <!-- Member Reports Sub-Group -->
+    <div class="nav-sub-group" id="nav-member-reports">
+      <button class="nav-sub-group-toggle" onclick="this.parentElement.classList.toggle('open')">
+        📋 Member Report <span class="sub-arrow">▶</span>
+      </button>
+      <div class="nav-sub-group-items">
+        <div class="nav-sub-item"><a href="member-bill.html"><span class="sub-dot"></span> Print Bill / Invoice</a></div>
+        <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member Register DR/CR</a></div>
+        <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member Register Head-wise</a></div>
+        <div class="nav-sub-item"><a href="outstanding-list.html"><span class="sub-dot"></span> Member Outstanding</a></div>
+        <div class="nav-sub-item"><a href="member-register.html"><span class="sub-dot"></span> Member List</a></div>
+        <div class="nav-sub-item"><a href="receipt-register.html"><span class="sub-dot"></span> Member Receipt Register</a></div>
+        <div class="nav-sub-item"><a href="receipt-register.html"><span class="sub-dot"></span> Receipt Reversal Register</a></div>
+        <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Debit Note Register</a></div>
+        <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Credit Note Register</a></div>
+        <div class="nav-sub-item"><a href="member-ledger.html"><span class="sub-dot"></span> Bill Type Transfer Register</a></div>
+      </div>
+    </div>
+    <!-- Financial Reports Sub-Group -->
+    <div class="nav-sub-group" id="nav-financial-reports">
+      <button class="nav-sub-group-toggle" onclick="this.parentElement.classList.toggle('open')">
+        💰 Financial Report <span class="sub-arrow">▶</span>
+      </button>
+      <div class="nav-sub-group-items">
+        <div class="nav-sub-item"><a href="payment-register.html"><span class="sub-dot"></span> Other Receipt Register</a></div>
+        <div class="nav-sub-item"><a href="payment-register.html"><span class="sub-dot"></span> Payment Register</a></div>
+        <div class="nav-sub-item"><a href="bank-book.html"><span class="sub-dot"></span> Contra Register</a></div>
+        <div class="nav-sub-item"><a href="journal-voucher.html"><span class="sub-dot"></span> Journal Voucher Register</a></div>
+        <div class="nav-sub-item"><a href="bank-book.html"><span class="sub-dot"></span> Cash &amp; Bank Book</a></div>
+        <div class="nav-sub-item"><a href="account-ledger.html"><span class="sub-dot"></span> General Ledger (GL)</a></div>
+        <div class="nav-sub-item"><a href="monthly-report.html"><span class="sub-dot"></span> Receipt Payment Report</a></div>
+        <div class="nav-sub-item"><a href="trial-balance.html"><span class="sub-dot"></span> Trial Balance</a></div>
+        <div class="nav-sub-item"><a href="income-expenditure.html"><span class="sub-dot"></span> Income &amp; Expenditure</a></div>
+        <div class="nav-sub-item"><a href="balance-sheet.html"><span class="sub-dot"></span> Balance Sheet</a></div>
+        <div class="nav-sub-item"><a href="gst-returns.html"><span class="sub-dot"></span> GST Reports</a></div>
+      </div>
+    </div>
   </div>
 </div>
 
 <div class="nav-item"><a href="communication.html"><span class="icon">&#x1F4AC;</span> Communication</a></div>
 <div class="nav-item"><a href="utilities.html"><span class="icon">&#x1F527;</span> Utilities</a></div>
-<div class="nav-item"><a href="billing-utilities.html"><span class="icon">&#x1F9FE;</span> Billing Utilities</a></div>
+<div class="nav-group" id="nav-billing-util">
+  <button class="nav-group-toggle" tabindex="0" aria-expanded="false">
+    <span class="icon">🧾</span> Billing Utilities <span class="nav-arrow">▶</span>
+  </button>
+  <div class="nav-dropdown">
+    <div class="nav-sub-item"><a href="bulk-bill-print.html"><span class="sub-dot"></span> Bulk Bill Print</a></div>
+    <div class="nav-sub-item"><a href="bill-modification.html"><span class="sub-dot"></span> Bill Modification</a></div>
+    <div class="nav-sub-item"><a href="bill-cancellation.html"><span class="sub-dot"></span> Bill Cancellation</a></div>
+    <div class="nav-sub-item"><a href="multi-receipt.html"><span class="sub-dot"></span> Multi Receipt Print</a></div>
+  </div>
+</div>
 <div class="nav-item"><a href="statutory.html"><span class="icon">&#x2696;&#xFE0F;</span> Stat. Compliance</a></div>
 <div class="nav-item"><a href="forms-audit.html"><span class="icon">&#x1F4DD;</span> Forms &amp; Audit</a></div>
 <div class="nav-item"><a href="access-security.html"><span class="icon">&#x1F512;</span> Access &amp; Security</a></div>
@@ -118,45 +149,18 @@
     <div class="topbar-profile"><div class="avatar">A</div><div class="profile-info"><div class="name">Admin</div><div class="role">Super Admin</div></div></div>
   </div>
 </header>
-<main class="page-content">
-  <div class="page-header">
-    <div><h1>Member Bill (Transaction)</h1><p>Generate &amp; manage member bills — official invoice execution layer</p></div>
-    <div class="btn-group">
-      <button class="btn-secondary" onclick="openInterestModal()">📊 Calculate Interest</button>
-      <button class="btn-primary" onclick="refreshTable()">🔄 Refresh</button>
-    </div>
+  <!-- ═══ ACTION TOOLBAR ═══ -->
+  <div class="card" style="margin-bottom:16px;padding:10px 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <button class="btn-primary" onclick="openAutoGenerate()" style="font-size:12px;padding:7px 14px;">🔁 Auto Master Add</button>
+    <button class="btn-secondary" onclick="downloadTemplate()" style="font-size:12px;padding:7px 14px;">⬇️ Download Template</button>
+    <button class="btn-secondary" onclick="document.getElementById('uploadFileInput').click()" style="font-size:12px;padding:7px 14px;">⬆️ Upload File</button>
+    <input type="file" id="uploadFileInput" accept=".csv,.xlsx,.xls" style="display:none" onchange="handleUpload(this)">
+    <button class="btn-secondary" onclick="refreshTable()" style="font-size:12px;padding:7px 14px;">🔄 Refresh Grid</button>
   </div>
 
-  <!-- Search / Filter Bar -->
-  <div class="card" style="margin-bottom:16px;padding:14px 18px">
-    <div class="form-row" style="margin-bottom:0;align-items:flex-end">
-      <div class="form-group" style="margin-bottom:0"><label class="form-label">Search By</label>
-        <select class="form-input" id="searchType" style="min-width:120px">
-          <option>Bill No.</option><option>Member</option><option>Period</option>
-        </select>
-      </div>
-      <div class="form-group" style="margin-bottom:0;flex:1">
-        <label class="form-label">Search Value</label>
-        <input type="text" class="form-input" id="searchVal" placeholder="Type to search..." oninput="filterTable()">
-      </div>
-      <div class="form-group" style="margin-bottom:0">
-        <label class="form-label">From Date</label>
-        <input type="date" class="form-input" id="dateFrom">
-      </div>
-      <div class="form-group" style="margin-bottom:0">
-        <label class="form-label">To Date</label>
-        <input type="date" class="form-input" id="dateTo">
-      </div>
-      <div class="form-group" style="margin-bottom:0">
-        <button class="btn-secondary" onclick="filterTable()" style="margin-top:22px">🔍 Filter</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main grid + sidebar -->
-  <div class="card" style="padding:0;overflow:hidden">
-    <div style="display:grid;grid-template-columns:1fr 148px">
-      <!-- Table -->
+  <!-- Main grid + sidebar (Debit Note style) -->
+  <div style="display:flex;">
+    <div class="card" style="flex:1;padding:0;overflow:hidden;margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0;">
       <div style="overflow:auto;max-height:580px">
         <table class="data-table" id="billTable" style="font-size:12px">
           <thead style="position:sticky;top:0;z-index:5">
@@ -165,26 +169,89 @@
               <th>No.</th><th>Date</th><th>Mem Code</th><th>Mem.Name</th>
               <th>Period</th><th style="text-align:right">Principal</th>
               <th style="text-align:right">Interest</th><th style="text-align:right">Total</th>
-              <th>Due Date</th><th>Status</th><th>Actions</th>
+              <th>Due Date</th><th>Status</th>
             </tr>
           </thead>
           <tbody id="billTbody"></tbody>
           <tfoot id="billTfoot"></tfoot>
         </table>
       </div>
-      <!-- Action sidebar -->
-      <div class="action-sidebar" style="border-left:1px solid var(--border);padding:12px 10px">
-        <button class="btn-primary" onclick="openAddBill()" style="background:var(--primary)">Add</button>
-        <button class="btn-secondary" onclick="alterSelected()">Alter</button>
-        <button class="btn-secondary" style="color:var(--danger)" onclick="deleteSelected()">Delete</button>
-        <div class="sep"></div>
-        <button class="btn-primary" onclick="openAutoGenerate()" style="font-size:11px">Auto Generate Bill</button>
-        <button class="btn-secondary" onclick="openMultiDelete()" style="font-size:11px">Multi Delete</button>
-        <button class="btn-secondary" onclick="openMultiChange()" style="font-size:11px">Multi Change</button>
-        <div class="sep"></div>
-        <button class="btn-secondary" onclick="printRegister()" style="font-size:11px;border:1px solid var(--primary);color:var(--primary)">Print Register</button>
-        <button class="btn-secondary" onclick="exportExcel()" style="font-size:11px">Export Excel</button>
-        <button class="btn-secondary" onclick="location.href='transactions.html'" style="font-size:11px">Exit</button>
+    </div>
+
+    <!-- Action sidebar (Debit Note style) -->
+    <div class="action-sidebar" style="width:180px;display:flex;flex-direction:column;gap:10px;padding:12px 16px;border-left:1px solid var(--border);background:#fff;border-radius:0 12px 12px 0;border:1px solid var(--border);border-left:none;">
+      <button class="btn-primary" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;" onclick="openAddBill()">
+        <span style="font-size:20px;">+</span> Add
+      </button>
+      <button class="btn-action" onclick="alterSelected()">Alter</button>
+      <button class="btn-action" onclick="deleteSelected()">Delete</button>
+      <button class="btn-action" style="color:var(--danger);" onclick="openMultiDelete()">Multi Delete</button>
+
+      <div class="search-area" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+        <label style="font-size:11px;color:var(--text-muted);font-weight:700;">Search By</label>
+        <select class="form-input" id="searchType" style="padding:6px;font-size:12px;margin-top:4px;">
+          <option>Bill No.</option><option>Member</option><option>Period</option>
+        </select>
+        <input type="text" class="form-input" id="searchVal" placeholder="Keyword..." style="margin-top:8px;padding:6px;" oninput="filterTable()">
+      </div>
+
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;">
+        <button class="btn-secondary" onclick="printRegister()">Print List</button>
+        <button class="btn-secondary" onclick="exportExcel()">Export Excel</button>
+        <button class="btn-secondary" onclick="location.href='transactions.html'">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ COLLAPSIBLE BILL CARDS ═══ -->
+  <div style="margin-top:20px;display:flex;flex-direction:column;gap:14px;">
+    <!-- Bill 2: Clubhouse -->
+    <div class="card" style="padding:0;overflow:hidden;background:#FFFEF5;border:1px solid #FDE68A;" id="billCard2">
+      <div onclick="toggleBillCard('billCard2Content')" style="padding:12px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#FFFEF5,#FEF9E7);">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:16px;">📄</span>
+          <span style="font-weight:700;font-size:14px;color:var(--text-primary);">Bill 2: Clubhouse</span>
+          <span style="font-size:10px;background:#FEF3C7;color:#92400E;padding:2px 10px;border-radius:10px;font-weight:700;">Optional – Event Based</span>
+        </div>
+        <span class="bill-card-arrow" style="font-size:12px;color:var(--text-muted);transition:transform 0.2s;">▶</span>
+      </div>
+      <div id="billCard2Content" style="display:none;padding:18px;border-top:1px solid #FDE68A;">
+        <div class="form-row" style="margin-bottom:12px;">
+          <div class="form-group"><label class="form-label">Event Name</label><input type="text" class="form-input" id="club_event" placeholder="e.g. Annual Day"></div>
+          <div class="form-group"><label class="form-label">Event Date</label><input type="date" class="form-input" id="club_date"></div>
+          <div class="form-group"><label class="form-label">Amount (₹)</label><input type="number" class="form-input" id="club_amount" placeholder="0.00"></div>
+        </div>
+        <div class="form-row" style="margin-bottom:12px;">
+          <div class="form-group"><label class="form-label">Member Selection</label>
+            <select class="form-input" id="club_members"><option>All Members</option><option>Specific Members</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Notes</label><input type="text" class="form-input" id="club_notes" placeholder="Additional notes..."></div>
+        </div>
+        <button class="btn-primary" onclick="generateClubhouseBill()" style="background:var(--warning);padding:9px 24px;">📄 Generate Bill</button>
+      </div>
+    </div>
+
+    <!-- Bill 3: Major Repair -->
+    <div class="card" style="padding:0;overflow:hidden;background:#FFFEF5;border:1px solid #FDE68A;" id="billCard3">
+      <div onclick="toggleBillCard('billCard3Content')" style="padding:12px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#FFFEF5,#FEF9E7);">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:16px;">📄</span>
+          <span style="font-weight:700;font-size:14px;color:var(--text-primary);">Bill 3: Major Repair</span>
+          <span style="font-size:10px;background:#D1FAE5;color:#166534;padding:2px 10px;border-radius:10px;font-weight:700;">One-time – Sinking Fund</span>
+        </div>
+        <span class="bill-card-arrow" style="font-size:12px;color:var(--text-muted);transition:transform 0.2s;">▶</span>
+      </div>
+      <div id="billCard3Content" style="display:none;padding:18px;border-top:1px solid #FDE68A;">
+        <div class="form-row" style="margin-bottom:12px;">
+          <div class="form-group"><label class="form-label">Repair Description</label><input type="text" class="form-input" id="repair_desc" placeholder="e.g. Terrace waterproofing"></div>
+          <div class="form-group"><label class="form-label">Estimated Amount (₹)</label><input type="number" class="form-input" id="repair_amount" placeholder="0.00"></div>
+        </div>
+        <div class="form-row" style="margin-bottom:12px;">
+          <div class="form-group"><label class="form-label">Fund Allocation (%)</label><input type="number" class="form-input" id="repair_pct" value="100" min="0" max="100"></div>
+          <div class="form-group"><label class="form-label">Due Date</label><input type="date" class="form-input" id="repair_due"></div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;"><label class="form-label">Notes</label><input type="text" class="form-input" id="repair_notes" placeholder="Additional notes..."></div>
+        <button class="btn-primary" onclick="generateRepairBill()" style="background:#166534;padding:9px 24px;">📄 Generate Bill</button>
       </div>
     </div>
   </div>
@@ -635,10 +702,52 @@ function exportExcel() { showToast('Exporting to Excel...','info'); }
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+// ═══ COLLAPSIBLE BILL CARD TOGGLE ═══
+function toggleBillCard(contentId) {
+  var el = document.getElementById(contentId);
+  if (!el) return;
+  var isOpen = el.style.display !== 'none';
+  el.style.display = isOpen ? 'none' : 'block';
+  var arrow = el.previousElementSibling.querySelector('.bill-card-arrow');
+  if (arrow) arrow.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+}
+
+// ═══ DOWNLOAD TEMPLATE ═══
+function downloadTemplate() {
+  var csv = 'Mem Code,Mem Name,Period,Principal,Interest,Due Date\n';
+  csv += 'G/101,Sample Member,Apr-2026,1000,0,2026-04-20\n';
+  var blob = new Blob([csv], {type:'text/csv'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'member_bill_template.csv';
+  a.click();
+  showToast('Template downloaded', 'success');
+}
+
+// ═══ UPLOAD FILE ═══
+function handleUpload(input) {
+  if (!input.files || !input.files[0]) return;
+  showToast('File uploaded: ' + input.files[0].name + '. Processing...', 'info');
+  input.value = '';
+}
+
+// ═══ GENERATE CLUBHOUSE BILL ═══
+function generateClubhouseBill() {
+  var event = document.getElementById('club_event').value;
+  var amount = parseFloat(document.getElementById('club_amount').value) || 0;
+  if (!event || !amount) { showToast('Enter event name and amount', 'warning'); return; }
+  showToast('Clubhouse bill generated for: ' + event + ' (₹' + amount.toFixed(2) + ')', 'success');
+}
+
+// ═══ GENERATE REPAIR BILL ═══
+function generateRepairBill() {
+  var desc = document.getElementById('repair_desc').value;
+  var amount = parseFloat(document.getElementById('repair_amount').value) || 0;
+  if (!desc || !amount) { showToast('Enter repair description and amount', 'warning'); return; }
+  showToast('Major Repair bill generated: ' + desc + ' (₹' + amount.toFixed(2) + ')', 'success');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  const today = new Date().toISOString().split('T')[0];
-  document.getElementById('dateFrom').value = today.substring(0,7) + '-01';
-  document.getElementById('dateTo').value = today;
   refreshTable();
 });
 </script>
